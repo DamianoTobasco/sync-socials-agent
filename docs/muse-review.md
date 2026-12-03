@@ -24,7 +24,7 @@ the isolated reviewer connection, tool effects and validation steps.
   successful API-key test or another assistant's OAuth integration.
 
 Current limits are 30 API requests per minute, 5,000 counted API requests per
-month, 500 post mutations per month and 25 GiB of uploads per month, shared within
+month, 750 post mutations per month and 25 GiB of uploads per month, shared within
 the workspace. Use `syncsocials_get_workspace` for current limits and usage.
 Production/video allowances are separate. Review access preserves ordinary
 workspace quotas and plan entitlements.
