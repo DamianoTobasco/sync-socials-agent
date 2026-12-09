@@ -11,7 +11,7 @@ Platforms decide discovery, ranking, and recommendations.
 |---|---|---|
 | ChatGPT | Version 1.0.0 published; 1.0.1 in review; 1.0.2 ZIP prepared and held | [App setup](https://sync-socials.com/chatgpt.html) |
 | Claude Chat / Cowork | Plugin 0.2.2 published; separate connector review pending | [Plugin setup](https://sync-socials.com/claude.html) |
-| Muse | Submitted; business verification, reviewer access, and data assessment all in review | [Reviewer guide](muse-review.md) |
+| Muse | Resubmitted December 9, 2026 with a company-domain contact; data questionnaire completed, technical details in review, business verification in progress | [Reviewer guide](muse-review.md) |
 | Official MCP Registry | Version 1.0.1 published at 19:35 UTC October 8; independently verified active and latest | [Public metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/1.0.1) |
 | Glama | Existing public directory listing verified October 8; displayed repository content is older, and hosted deployment is not enabled | [Listing](https://glama.ai/mcp/servers/DamianoTobasco/sync-socials-agent) |
 
@@ -72,7 +72,7 @@ unpublished packages; check each published manifest for available source version
 | Official MCP Registry metadata | 1.0.1 published and verified | Public metadata includes X on paid Growth and retains the canonical endpoint and authentication. This is separate from the runtime's protocol version. |
 | Agent-neutral skill / Codex and compatible clients | Published in `a4c9354` | Update the installed skill and start a new session so the old unsupported-X instruction is replaced. Existing installations do not automatically inherit source edits. |
 | ChatGPT / OpenAI | 1.0.0 published; 1.0.1 in review; 1.0.2 ZIP prepared and held | Existing MCP tools expose server changes after discovery. Keep the current review intact; submit the prepared skill/listing update separately after approval. This repository does not change the published ChatGPT package. |
-| Muse | Existing submission | The service changes dynamically; provide the revised reviewer documentation/schema snapshot through the existing review process. Unpaid review credentials still cannot publish to X. |
+| Muse | Resubmitted December 9, 2026 | The reviewer guide and schema snapshot were refreshed the same day; the submission's documentation link points to this repository. Unpaid review credentials still cannot publish to X. |
 
 Glama and other directories may cache repository descriptions; verify their
 refresh separately. Do not call a source commit, working MCP response, or package
