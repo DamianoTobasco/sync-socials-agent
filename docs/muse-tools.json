@@ -3,20 +3,17 @@
     {
       "name": "syncsocials_get_workspace",
       "title": "Get Sync Socials Workspace",
-      "description": "Return the authenticated workspace, API usage, limits, and MCP posting capabilities.",
+      "description": "Return the authenticated workspace, API usage, limits, MCP posting capabilities, and X eligibility and remaining usage in xUsage. Check these before selecting X; it requires active paid Growth after the trial.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
       },
       "annotations": {
-        "title": "Get Sync Socials Workspace",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "Get Sync Socials Workspace"
       },
       "_meta": {
         "securitySchemes": [
@@ -33,34 +30,34 @@
     {
       "name": "syncsocials_list_connections",
       "title": "List Social Connections",
-      "description": "List this workspace's connected TikTok, YouTube, LinkedIn personal, Telegram, Discord, Slack, Facebook Pages, and linked Instagram professional accounts.",
+      "description": "List this workspace's connected TikTok, YouTube, LinkedIn personal, Threads, Bluesky, Telegram, Discord, Slack, Facebook Pages, linked Instagram professional accounts, and X accounts. X publishing requires active paid Growth after the trial; eligibility and separate usage limits are reported in workspace xUsage.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "platform": {
             "type": "string",
             "enum": [
+              "x",
               "facebook",
               "instagram",
               "youtube",
               "tiktok",
               "linkedin",
+              "threads",
+              "bluesky",
               "telegram",
               "discord",
               "slack"
             ]
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "annotations": {
-        "title": "List Social Connections",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "List Social Connections"
       },
       "_meta": {
         "securitySchemes": [
@@ -80,6 +77,7 @@
       "description": "List reusable media assets from the workspace media library.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "type": {
             "type": "string",
@@ -93,17 +91,13 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "annotations": {
-        "title": "List Media",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "List Media"
       },
       "_meta": {
         "securitySchemes": [
@@ -123,6 +117,7 @@
       "description": "Download an HTTPS image or video URL into the workspace media library.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "url": {
             "type": "string",
@@ -136,17 +131,100 @@
         },
         "required": [
           "url"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Upload Media From URL",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
+        "openWorldHint": true,
+        "title": "Upload Media From URL"
       },
-      "execution": {
-        "taskSupport": "forbidden"
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "openid",
+              "email"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "syncsocials_create_media_upload",
+      "title": "Start Local File Upload",
+      "description": "Upload an image or video from the user's own computer when you can run shell commands there (Claude Code, Cowork). Pass the file name, MIME type and exact size in bytes; this returns a one-time HTTPS upload URL that expires in 30 minutes. Send the file with the returned curl command, e.g. `curl --fail-with-body -T <file> -H \"Content-Type: <mimeType>\" -H \"Authorization: Bearer <token>\" <uploadUrl>`, then call `syncsocials_complete_media_upload` with the uploadId to add it to the media library. Images up to 25 MB, videos up to 250 MB. If the file already has a public HTTPS URL, use `syncsocials_upload_media_from_url` instead.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "File name with its extension, for example clip.mp4."
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "image/jpeg, image/png, image/webp, image/gif, video/mp4, video/x-m4v or video/quicktime."
+          },
+          "size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Exact file size in bytes, for example from `wc -c < file`."
+          }
+        },
+        "required": [
+          "name",
+          "mimeType",
+          "size"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Start Local File Upload"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "openid",
+              "email"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "syncsocials_complete_media_upload",
+      "title": "Finish Local File Upload",
+      "description": "Finish an upload started with `syncsocials_create_media_upload` after its PUT request returned HTTP 200. Verifies the received file, converts MOV video to MP4 when needed, adds it to the workspace media library, and returns mediaAssetIds for posts. Safe to repeat: calling it again for the same upload returns the same asset.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "uploadId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Finish Local File Upload"
       },
       "_meta": {
         "securitySchemes": [
@@ -166,6 +244,7 @@
       "description": "List workspace posts, optionally filtered by status.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "status": {
             "type": "string",
@@ -181,17 +260,13 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "annotations": {
-        "title": "List Posts",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "List Posts"
       },
       "_meta": {
         "securitySchemes": [
@@ -211,6 +286,7 @@
       "description": "Return one workspace post by ID, including processing status and signed media preview URLs when ready. After video production returns processing, use this to check completion and obtain its watch URL. Preview links expire after 24 hours.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "postId": {
             "type": "string",
@@ -219,17 +295,13 @@
         },
         "required": [
           "postId"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Get Post",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "Get Post"
       },
       "_meta": {
         "securitySchemes": [
@@ -249,6 +321,7 @@
       "description": "Save a generated marketing concept as an untargeted Sync Socials draft. Use this for caption and campaign ideas that do not have media or destination accounts selected yet. This never schedules or publishes.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "title": {
             "type": "string",
@@ -272,17 +345,13 @@
         },
         "required": [
           "title"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Create Untargeted Content Draft",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "Create Untargeted Content Draft"
       },
       "_meta": {
         "securitySchemes": [
@@ -299,9 +368,10 @@
     {
       "name": "syncsocials_create_post",
       "title": "Create Post",
-      "description": "Create a draft, schedule a post, or publish now to selected connected TikTok, YouTube, LinkedIn personal, Telegram, Discord, Slack, Facebook, or Instagram accounts. Schedule or publish only when the user explicitly requests it, with approved content, destinations and required privacy/disclosure choices. Omit action to save a draft.",
+      "description": "Create a draft, schedule a post, or publish now to selected connected TikTok, YouTube, LinkedIn personal, Threads, Bluesky, Telegram, Discord, Slack, Facebook, Instagram, or X accounts. X requires active paid Growth after the trial; its separate publishing allowance is reported in workspace xUsage. Schedule or publish only when the user explicitly requests it, with approved content, destinations and required privacy/disclosure choices. Omit action to save a draft. Use action=queue when the user asks to add the post to their queue or next free slot.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "title": {
             "description": "Internal post title only. If the user says 'name it' or 'title it', put that text here.",
@@ -324,19 +394,24 @@
             "enum": [
               "draft",
               "schedule",
-              "publish"
-            ]
+              "publish",
+              "queue"
+            ],
+            "description": "queue schedules the post at the next free time in the workspace posting schedule; scheduledFor is chosen automatically and returned on the post."
           },
           "platforms": {
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
+                "x",
                 "facebook",
                 "instagram",
                 "youtube",
                 "tiktok",
                 "linkedin",
+                "threads",
+                "bluesky",
                 "telegram",
                 "discord",
                 "slack"
@@ -351,11 +426,14 @@
                 "platform": {
                   "type": "string",
                   "enum": [
+                    "x",
                     "facebook",
                     "instagram",
                     "youtube",
                     "tiktok",
                     "linkedin",
+                    "threads",
+                    "bluesky",
                     "telegram",
                     "discord",
                     "slack"
@@ -440,17 +518,13 @@
           "tiktokMusicUsageConfirmed": {
             "type": "boolean"
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "annotations": {
-        "title": "Create Post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": true,
+        "title": "Create Post"
       },
       "_meta": {
         "securitySchemes": [
@@ -470,6 +544,7 @@
       "description": "Update the specified fields of a draft or scheduled post, preserving omitted content, media, destinations, schedule, and privacy choices. Untargeted drafts can be edited without selecting a social account. Scheduling or publishing still requires destinations and explicit user approval.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "postId": {
             "type": "string",
@@ -496,19 +571,24 @@
             "enum": [
               "draft",
               "schedule",
-              "publish"
-            ]
+              "publish",
+              "queue"
+            ],
+            "description": "queue schedules the post at the next free time in the workspace posting schedule; scheduledFor is chosen automatically and returned on the post."
           },
           "platforms": {
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
+                "x",
                 "facebook",
                 "instagram",
                 "youtube",
                 "tiktok",
                 "linkedin",
+                "threads",
+                "bluesky",
                 "telegram",
                 "discord",
                 "slack"
@@ -523,11 +603,14 @@
                 "platform": {
                   "type": "string",
                   "enum": [
+                    "x",
                     "facebook",
                     "instagram",
                     "youtube",
                     "tiktok",
                     "linkedin",
+                    "threads",
+                    "bluesky",
                     "telegram",
                     "discord",
                     "slack"
@@ -615,17 +698,13 @@
         },
         "required": [
           "postId"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Update Post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": true,
+        "title": "Update Post"
       },
       "_meta": {
         "securitySchemes": [
@@ -645,6 +724,7 @@
       "description": "Publish an existing draft or scheduled post immediately.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "postId": {
             "type": "string",
@@ -653,17 +733,13 @@
         },
         "required": [
           "postId"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Publish Post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": true,
+        "title": "Publish Post"
       },
       "_meta": {
         "securitySchemes": [
@@ -683,6 +759,7 @@
       "description": "Delete a draft or cancel and delete a scheduled post before it goes out.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "postId": {
             "type": "string",
@@ -691,17 +768,13 @@
         },
         "required": [
           "postId"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Delete Post",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "Delete Post"
       },
       "_meta": {
         "securitySchemes": [
@@ -721,17 +794,14 @@
       "description": "Return the workspace's saved brand profile (what the product is, audience, tone, goal) used by the viral content engine. Analyze one first with syncsocials_generate_viral_concepts if none exists.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
       },
       "annotations": {
-        "title": "Get Brand Profile",
         "readOnlyHint": true,
         "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": false,
+        "title": "Get Brand Profile"
       },
       "_meta": {
         "securitySchemes": [
@@ -751,6 +821,7 @@
       "description": "Generate brand-specific social content concepts using Viral Machine formats such as reaction hooks, story stacks, POV, and listicles. Provide a website or business brief to analyze and save a brand profile when needed. Returns hooks, captions and concepts for review; does not render or publish. Requires an AI provider already configured in the workspace and uses its allowance. Use this when the user wants concepts tailored to their saved business or wants to save or produce them in Sync Socials. Engagement results are not guaranteed.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "count": {
             "type": "integer",
@@ -782,17 +853,13 @@
             "type": "string",
             "maxLength": 60
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "annotations": {
-        "title": "Generate Viral Machine Content Concepts",
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "openWorldHint": true,
+        "title": "Generate Viral Machine Content Concepts"
       },
       "_meta": {
         "securitySchemes": [
@@ -812,6 +879,7 @@
       "description": "Edit one user-approved concept into a vertical video by assembling existing library clips or the user's uploaded brand footage, overlaying text, and mixing an existing music track. This tool does not generate images, video footage, speech, or music through AI models. Save it as a draft for review, or schedule only on explicit request with selected destination account IDs. Uses workspace production allowances. If final media processing is pending, returns the post ID with processing=true; use get_post to check completion and obtain a watch/download URL. TikTok video assembly saves drafts; use the post tools with the user's privacy and disclosure choices to schedule or publish afterward.",
       "inputSchema": {
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "concept": {
             "type": "object",
@@ -863,6 +931,14 @@
               "memeQuery": {
                 "type": "string",
                 "maxLength": 120
+              },
+              "angle": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "clipId": {
+                "type": "string",
+                "maxLength": 80
               },
               "reactionEmotion": {
                 "type": "string",
@@ -921,17 +997,156 @@
         },
         "required": [
           "concept"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "annotations": {
-        "title": "Produce Viral Machine Video",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": true
+        "openWorldHint": true,
+        "title": "Produce Viral Machine Video"
       },
-      "execution": {
-        "taskSupport": "forbidden"
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "openid",
+              "email"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "syncsocials_get_content_templates",
+      "title": "Get Content Machine Templates",
+      "description": "List the Content Machine video templates (Night Cam, Blueprint, Big Number), or pass templateId for one template's full recipe: its story formula, writing rules, visual types, the spec's field schema, and a complete sample spec. Templates are animated vertical videos that Sync Socials draws from a JSON spec in the user's brand name and accent colour, so they need no footage and no AI media model. Read a template's recipe before writing a spec for syncsocials_render_content_template, and use syncsocials_get_brand_profile for the business's name, audience and tone.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "templateId": {
+            "description": "Return this template's full recipe and sample spec. Omit to list every template.",
+            "type": "string",
+            "enum": [
+              "night-cam",
+              "blueprint",
+              "big-number"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Get Content Machine Templates"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "openid",
+              "email"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "syncsocials_render_content_template",
+      "title": "Render Content Machine Template Video",
+      "description": "Render one Content Machine template into a finished 9:16 MP4 from a JSON spec the user approved, and save it as a draft post with the video attached. Sync Socials draws the video from the spec's text, numbers and diagrams in the brand's name and accent colour, with a licensed music bed. This tool does not generate images, video footage, speech, or music through AI models. Get the recipe from syncsocials_get_content_templates first. If the spec is invalid the error lists each field to fix; correct them and call again. Save it as a draft for review, or schedule only on explicit request with selected destination account IDs. Uses workspace production allowances. If final media processing is pending, returns the post ID with processing=true; use get_post to check completion and obtain a watch/download URL. TikTok destinations save drafts; use the post tools with the user's privacy and disclosure choices to schedule or publish afterward.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "enum": [
+              "night-cam",
+              "blueprint",
+              "big-number"
+            ],
+            "description": "Which template to render."
+          },
+          "spec": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "The template spec object, shaped like the sample returned by get_content_templates for this templateId."
+          },
+          "title": {
+            "description": "Draft title. Defaults to the video's headline.",
+            "type": "string",
+            "maxLength": 160
+          },
+          "caption": {
+            "description": "Post caption saved with the draft.",
+            "type": "string",
+            "maxLength": 5000
+          },
+          "hashtags": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "music": {
+            "description": "Mood of the music bed, or none for a silent video. Defaults to the template's own mood.",
+            "type": "string",
+            "enum": [
+              "hype",
+              "upbeat",
+              "chill",
+              "epic",
+              "funny",
+              "emotional",
+              "none"
+            ]
+          },
+          "accountIds": {
+            "description": "Selected destination account IDs from list_connections. Required when scheduling. Account-linked assistant drafts have no destinations unless IDs are provided.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "schedule"
+            ]
+          },
+          "scheduledFor": {
+            "description": "ISO datetime, required when action=schedule",
+            "type": "string"
+          },
+          "youtubePrivacyStatus": {
+            "type": "string",
+            "enum": [
+              "private",
+              "unlisted",
+              "public"
+            ]
+          }
+        },
+        "required": [
+          "templateId",
+          "spec"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "title": "Render Content Machine Template Video"
       },
       "_meta": {
         "securitySchemes": [
