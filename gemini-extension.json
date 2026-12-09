@@ -1,6 +1,6 @@
 {
   "name": "sync-socials-agent",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create social drafts, manage media, and schedule or publish to connected accounts, including X on paid Growth, through Sync Socials.",
   "contextFileName": "GEMINI.md",
   "settings": [

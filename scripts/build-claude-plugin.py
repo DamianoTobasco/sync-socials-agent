@@ -27,6 +27,7 @@ TOOLS = {
     "syncsocials_generate_viral_concepts", "syncsocials_produce_viral_video",
     "syncsocials_create_post", "syncsocials_get_post", "syncsocials_list_posts",
     "syncsocials_update_post", "syncsocials_publish_post", "syncsocials_delete_post",
+    "syncsocials_get_content_templates", "syncsocials_render_content_template",
 }
 
 

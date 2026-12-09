@@ -5,12 +5,25 @@ submitted application, and an approved marketplace listing are separate states.
 Each user must connect an authorized workspace. No package includes a credential.
 Platforms decide discovery, ranking, and recommendations.
 
+## December 9, 2026 update
+
+Every package now covers the 18 hosted tools, including the two Content Machine
+template tools (`syncsocials_get_content_templates` and
+`syncsocials_render_content_template`), the `queue` action, and direct uploads.
+The upload command is written out in each skill; values returned by the server
+are used only as the upload address and token. The contact address is
+contact@sync-socials.com and the operator is Evolve AI LLC.
+
+Versions in this repository: Claude plugin 0.2.6, Cursor and Grok Build 0.1.2,
+Gemini CLI extension 1.0.2. The sections below this table are an October record
+and are kept for history.
+
 ## Existing listings
 
 | Surface | Recorded state | Setup |
 |---|---|---|
-| ChatGPT | Version 1.0.0 published; 1.0.1 in review; 1.0.2 ZIP prepared and held | [App setup](https://sync-socials.com/chatgpt.html) |
-| Claude Chat / Cowork | Plugin 0.2.2 published; separate connector review pending | [Plugin setup](https://sync-socials.com/claude.html) |
+| ChatGPT | Version 1.0.3 published October 23, 2026. Its listing text and skill predate template videos; a 1.0.4 package was prepared December 9 and needs a new OpenAI review | [App setup](https://sync-socials.com/chatgpt.html) |
+| Claude Chat / Cowork | Plugin 0.2.2 is the live version. 0.2.5 was not published; 0.2.6 (December 9) replaces it. The separate connector listing is still in review | [Plugin setup](https://sync-socials.com/claude.html) |
 | Muse | Resubmitted December 9, 2026 with a company-domain contact; data questionnaire completed, technical details in review, business verification in progress | [Reviewer guide](muse-review.md) |
 | Official MCP Registry | Version 1.0.1 published at 19:35 UTC October 8; independently verified active and latest | [Public metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/1.0.1) |
 | Glama | Existing public directory listing verified October 8; displayed repository content is older, and hosted deployment is not enabled | [Listing](https://glama.ai/mcp/servers/DamianoTobasco/sync-socials-agent) |
@@ -19,9 +32,9 @@ Platforms decide discovery, ranking, and recommendations.
 
 | Surface | Source | Distribution route |
 |---|---|---|
-| Cursor / Grok Bot | [`plugins/cursor-sync-socials`](../plugins/cursor-sync-socials) | Publisher application submitted October 8; portal confirmed receipt, pending review |
-| Grok Build | [`plugins/grok-sync-socials`](../plugins/grok-sync-socials) | [xAI marketplace PR #1309](https://github.com/xai-org/plugin-marketplace/pull/1309) opened October 8, pinned to the public source commit; review pending |
-| Gemini CLI | Root `gemini-extension.json` 1.0.1 and [`GEMINI.md`](../GEMINI.md) | X guidance published to public source October 8; topic `gemini-cli-extension` enabled; awaiting [daily gallery crawler](https://geminicli.com/docs/extensions/releasing/) validation/indexing |
+| Cursor / Grok Bot | [`plugins/cursor-sync-socials`](../plugins/cursor-sync-socials) 0.1.2 | Publisher application submitted October 8; still pending review on December 9 |
+| Grok Build | [`plugins/grok-sync-socials`](../plugins/grok-sync-socials) 0.1.2 | [xAI marketplace PR #1309](https://github.com/xai-org/plugin-marketplace/pull/1309) opened October 8; no review yet on December 9. It pins a source commit and must be updated to cover 0.1.2 |
+| Gemini CLI | Root `gemini-extension.json` 1.0.2 and [`GEMINI.md`](../GEMINI.md) | Installable from this repository; topic `gemini-cli-extension` enabled; not yet seen in the extension gallery |
 
 The initial client packages were published in commit
 `bb68a8803a97cac5f4ba94fe7b7cba6d200784ca`. The generic agent skill, Gemini 1.0.1,

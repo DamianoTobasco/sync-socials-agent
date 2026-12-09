@@ -66,7 +66,15 @@ schedule or publish.
 
 Supported destinations depend on the accounts and capabilities returned by the
 service. Facebook targets Pages; Instagram requires a professional account
-linked to a Facebook Page. X/Twitter publishing is unsupported by this connector.
+linked to a Facebook Page. TikTok, YouTube, LinkedIn personal profiles, Threads,
+Bluesky, Telegram, Discord, and Slack are also available. X is available on
+active paid Growth, excluding trials and unpaid review access. Read workspace
+`xUsage` and `postingCapabilities`, then the selected connection's capabilities.
+Separate workspace/account attempt and usage limits apply; see the bundled [X
+workflow](skills/social-publishing/SKILL.md#x-publishing). Source version 0.1.2
+contains this guidance and direct local uploads; the pending marketplace
+submission must point to the updated source commit before its review covers this
+package.
 
 The skill defaults to drafts. Scheduling, publishing, and deletion follow your
 explicit requests and selected content/accounts. Queued or processing results
@@ -75,8 +83,11 @@ are reported as pending until a subsequent status read confirms completion.
 ## Media, generation, and access
 
 - Reuse workspace media or import a user-provided HTTPS media URL. A path on the
-  Grok user's computer is not a path on the hosted Sync Socials server. Upload
-  local attachments through the Sync Socials media library first. Any advertised
+  Grok user's computer is not a path on the hosted Sync Socials server, so the
+  skill uploads a local image or video from Grok Build's shell with
+  `syncsocials_create_media_upload`, one `curl` PUT, and
+  `syncsocials_complete_media_upload`. Without shell access, upload local
+  attachments through the Sync Socials media library first. Any advertised
   server-local import tool is limited to the server's allowed roots and is not a
   client-device upload mechanism.
 - Hosted text concepts require a configured workspace AI provider and use its
@@ -85,6 +96,12 @@ are reported as pending until a subsequent status read confirms completion.
   existing footage, text overlays, and an existing soundtrack. That tool does
   not generate images, footage, speech, or music through AI models and uses the
   workspace's production allowance.
+- Content Machine template videos (Night Cam, Blueprint, Big Number) are
+  animated vertical videos that Sync Socials draws from a script you approve,
+  using `syncsocials_get_content_templates` and
+  `syncsocials_render_content_template`. They need no footage and no AI media
+  model; rendering uses the production allowance and needs the trial or a paid
+  plan.
 - The key is revocable and bound to one workspace. It grants the API's read/write
   operations within that workspace, including publishing and deletion when their
   prerequisites are met; it is not read-only or restricted to individual tools.
@@ -97,7 +114,10 @@ are reported as pending until a subsequent status read confirms completion.
 The plugin's MCP connection sends authenticated tool requests only to
 `https://app.sync-socials.com/api/mcp`. It does not collect telemetry or scan local
 files. Inputs may include captions, business briefs, supplied website/media URLs,
-post and media IDs, account selections, schedules, and privacy choices.
+post and media IDs, account selections, schedules, and privacy choices. To
+upload a file you ask for, Grok sends its name, type, and size, then runs one
+`curl` command that sends only that file to Sync Socials over HTTPS with a
+one-time upload token.
 
 The hosted service stores requested drafts and schedules, imports requested
 media, and sends approved posts to selected social platforms. Text-concept
@@ -130,7 +150,7 @@ References: [Grok plugin documentation](https://docs.x.ai/build/features/skills-
 
 ## License and support
 
-MIT. See [LICENSE](LICENSE). Maintained by Sync Socials / EvolveAI LLC, with source
+MIT. See [LICENSE](LICENSE). Maintained by Sync Socials / Evolve AI LLC, with source
 published by Damiano Tobasco in the [Sync Socials Agent repository](https://github.com/DamianoTobasco/sync-socials-agent).
 Product: [Sync Socials](https://sync-socials.com).
-Support: [contactsyncsocials@gmail.com](mailto:contactsyncsocials@gmail.com).
+Support: [contact@sync-socials.com](mailto:contact@sync-socials.com).
