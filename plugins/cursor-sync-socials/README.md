@@ -32,19 +32,33 @@ The MCP endpoint is `https://app.sync-socials.com/api/mcp` (Streamable HTTP).
 No social account or AI provider is required for this draft workflow. Connect
 social accounts inside Sync Socials when you are ready to publish. Supported
 destinations include TikTok, Facebook Pages, linked Instagram professional
-accounts, YouTube, LinkedIn personal profiles, Telegram, Discord, and Slack.
-X/Twitter publishing is not supported by MCP v1.
+accounts, YouTube, LinkedIn personal profiles, Threads, Bluesky, Telegram,
+Discord, and Slack. X is available on active paid Growth, excluding trials and
+unpaid review access. Read workspace `xUsage` and `postingCapabilities`, then
+each selected connection's capabilities. Separate workspace/account attempt and
+usage limits apply; see the bundled [X
+workflow](skills/social-publishing/SKILL.md#x-publishing). Source version 0.1.2
+contains this guidance, direct local uploads, and template videos; the earlier publisher
+application remains pending review until Cursor confirms an updated listing.
 
 Other prompts:
 
 - Show my scheduled posts for this week.
 - Save three launch captions as drafts for review.
 - Move the selected scheduled post to Friday at 9am in my workspace timezone.
+- Make a Big Number template video from this stat and save it as a draft.
+
+Content Machine template videos (Night Cam, Blueprint, Big Number) are animated
+vertical videos that Sync Socials draws from a script you approve, with no
+footage and no AI media model; rendering needs the trial or a paid plan.
 
 AI concept generation through Sync Socials needs a configured workspace AI
 provider and consumes its allowance. Video assembly uses existing footage,
-text, and music. Local files on a user's or Bot's computer must be uploaded
-through the media library or made available as a usable HTTPS media URL.
+text, and music. When the agent can run shell commands where a local image or
+video is, it uploads the file directly: it sends the file's name, type, and
+size, then runs one `curl` command, written out in the bundled skill, that sends
+only that file to Sync Socials over HTTPS with a one-time upload token. Otherwise, upload local files through
+the media library or provide a usable HTTPS media URL.
 
 ## Development and review
 
@@ -60,6 +74,6 @@ an authenticated Cursor or Grok Bot runtime test.
 
 - [Setup and service information](https://sync-socials.com/ai-social-media-agent.html)
 - [Privacy](https://app.sync-socials.com/privacy) · [Terms](https://app.sync-socials.com/terms)
-- Support: contactsyncsocials@gmail.com
-- Maintained by EvolveAI LLC. Plugin source: MIT; hosted service access has its
+- Support: contact@sync-socials.com
+- Maintained by Evolve AI LLC. Plugin source: MIT; hosted service access has its
   own plan and usage terms.

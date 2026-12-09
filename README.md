@@ -97,7 +97,9 @@ ready to schedule or publish.
 | `syncsocials_list_connections` | List connected social accounts and their IDs |
 | `syncsocials_list_media` | Browse the media library |
 | `syncsocials_upload_media_from_url` | Upload media from an HTTPS URL |
-| `syncsocials_upload_media_from_local_file` | Import from allowed server-local paths for eligible API-key clients; cannot read an arbitrary client device's files |
+| `syncsocials_create_media_upload` | Start an upload of an image or video from the user's computer; returns a one-time HTTPS PUT URL and a ready `curl` command (expires after 30 minutes; images up to 25 MB, videos up to 250 MB) |
+| `syncsocials_complete_media_upload` | Finish that upload and return its media asset ID; safe to repeat |
+| `syncsocials_upload_media_from_local_file` | Self-hosted setups only: import from allowed folders on the Sync Socials server. Not offered on the hosted endpoint, and cannot read a client device's files |
 | `syncsocials_create_content_draft` | Save an untargeted content concept for later |
 | `syncsocials_get_brand_profile` | Read saved business profiles |
 | `syncsocials_generate_viral_concepts` | Generate content concepts from a brand brief |
@@ -122,11 +124,13 @@ Once connected, talk to your agent normally:
 
 | Platform | Support |
 |---|---|
-| TikTok | Direct post and scheduling |
+| TikTok | Image and video posts; direct post and scheduling with the creator's privacy level and posting consent |
 | Instagram | Image and video posts to a business or creator account linked to a Facebook Page |
 | Facebook | Text, image and video posts to Pages; personal profiles are unsupported |
 | YouTube | Video only, exactly one video asset per post, privacy control |
-| LinkedIn | Text, image and video posts to personal profiles |
+| LinkedIn | Text and image posts to personal profiles |
+| Threads | Text, image and video posts |
+| Bluesky | Text and image posts |
 | Telegram, Discord, Slack | Posts to connected chat destinations, within their media limits |
 | X / Twitter | Text, up to four photos, or one video; active paid Growth only, with separate attempt and usage limits |
 
@@ -141,7 +145,7 @@ the returned usage and UTC reset times before planning a batch.
 
 X captions allow 280 weighted characters including overrides and hashtags.
 Posts support up to four photos or one MP4 video up to 140 seconds and 50 MiB
-after processing. GIFs, threads, and DMs are unsupported. Never automatically
+after processing. GIFs, multi-post threads, and DMs are unsupported. Never automatically
 retry an ambiguous publish result; inspect the saved post and actual destination
 first. See the [agent workflow](skills/sync-socials-agent/SKILL.md#x-publishing).
 

@@ -1,12 +1,12 @@
 {
   "name": "sync-socials",
   "owner": {
-    "name": "EvolveAI LLC",
-    "email": "contactsyncsocials@gmail.com"
+    "name": "Evolve AI LLC",
+    "email": "contact@sync-socials.com"
   },
   "metadata": {
     "description": "Official Sync Socials plugin for Cursor and Grok Bot.",
-    "version": "0.1.0"
+    "version": "0.1.2"
   },
   "plugins": [
     {

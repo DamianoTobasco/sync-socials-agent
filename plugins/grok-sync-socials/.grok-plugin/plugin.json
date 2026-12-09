@@ -1,10 +1,10 @@
 {
   "name": "sync-socials",
-  "version": "0.1.0",
-  "description": "Create social drafts, manage media, schedule approved posts, and check publishing results in your Sync Socials workspace.",
+  "version": "0.1.2",
+  "description": "Create social drafts, manage media, and schedule or publish to connected accounts, including X on paid Growth, through Sync Socials.",
   "author": {
-    "name": "Sync Socials / EvolveAI LLC",
-    "email": "contactsyncsocials@gmail.com",
+    "name": "Sync Socials / Evolve AI LLC",
+    "email": "contact@sync-socials.com",
     "url": "https://sync-socials.com"
   },
   "homepage": "https://sync-socials.com/ai-social-media-agent.html",

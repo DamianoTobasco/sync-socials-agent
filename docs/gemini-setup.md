@@ -68,7 +68,11 @@ concept generation requires a configured workspace AI provider and uses its
 allowance. Video assembly uses existing footage. Available tools and capabilities
 are determined by the connected workspace and server.
 
-Extension 1.0.1 adds X guidance. X publishing requires active paid Growth and is
+Extension 1.0.2 uploads images and videos from your computer: Gemini CLI asks
+Sync Socials for a one-time upload URL, then runs one `curl` command that sends
+only that file over HTTPS. Approve the shell command when Gemini CLI asks.
+
+Extension 1.0.1 added X guidance. X publishing requires active paid Growth and is
 excluded from trials and unpaid review access. Read the returned `xUsage` and
 `postingCapabilities` plus the selected account's capabilities before targeting
 X; its separate attempt and usage limits also apply to Gemini CLI. The bundled
@@ -76,9 +80,12 @@ X; its separate attempt and usage limits also apply to Gemini CLI. The bundled
 caption/media limits and ambiguous-result handling. An already installed
 extension needs an update and a new session to load the revised guidance.
 
-For media, use an existing workspace asset, an authorized HTTPS URL, or the
-upload screen in Sync Socials. The hosted server cannot read files on your
-computer; this extension excludes its server-local file import tool.
+For media, use an existing workspace asset, an authorized HTTPS URL, a local
+file uploaded through that `curl` command, or the upload screen in Sync Socials.
+The hosted server cannot read files on your computer; this extension excludes
+its server-local file import tool. The upload command carries a one-time token
+that expires after 30 minutes; Gemini CLI should not repeat it in chat. Images
+can be up to 25 MB and videos up to 250 MB.
 
 ## Troubleshooting and removal
 

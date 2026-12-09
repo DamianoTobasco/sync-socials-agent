@@ -1,10 +1,10 @@
 {
   "name": "sync-socials",
-  "version": "0.2.5",
-  "description": "Draft, schedule, and publish to connected social accounts, including X on paid Growth, through your Sync Socials workspace.",
+  "version": "0.2.6",
+  "description": "Draft, schedule, and publish to connected social accounts, and make template videos, through your Sync Socials workspace.",
   "author": {
     "name": "Sync Socials / Evolve AI LLC",
-    "email": "contactsyncsocials@gmail.com",
+    "email": "contact@sync-socials.com",
     "url": "https://sync-socials.com"
   },
   "homepage": "https://sync-socials.com/claude.html",
@@ -12,7 +12,8 @@
     "social-media",
     "publishing",
     "drafts",
-    "scheduling"
+    "scheduling",
+    "video-templates"
   ],
   "license": "MIT",
   "repository": "https://github.com/DamianoTobasco/sync-socials-agent",
