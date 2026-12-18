@@ -5,9 +5,9 @@ publishing results from Grok Build. This package contains one publishing skill
 and a hosted MCP connection. It starts no local server, installs no dependencies,
 and includes no hooks or executable scripts.
 
-This is a source-distributed plugin. An official Grok Build marketplace listing
-and successful Grok runtime tests are not claimed. Installing the package does
-not connect a workspace or a social account automatically.
+[Install from GitHub and save your first draft](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#grok-build-cli).
+The marketplace submission is still under review. After installing the
+plugin, connect the workspace where you want to save your draft.
 
 ## Connect your workspace
 
@@ -25,17 +25,17 @@ not connect a workspace or a social account automatically.
    grok plugin install 'DamianoTobasco/sync-socials-agent#plugins/grok-sync-socials' --trust
    ```
 
-4. Start Grok with the environment variable available. Open `/plugins` to check
-   that Sync Socials is enabled, then `/mcps` to check its connection. Restart
-   Grok after changing the environment. `grok mcp doctor` can diagnose connection
-   failures; redact credentials before sharing diagnostics.
+4. Check the installation with `grok plugin details sync-socials`. With your
+   key available, run `grok mcp doctor sync-socials`. Look for a successful
+   handshake and 18 tools. The general `grok mcp list` can omit plugin servers.
+   Restart Grok after changing the environment.
 
 For a temporary terminal session on macOS or Linux, this Bash command prompts
 without echoing the key or putting its value in shell history. Exit Grok to end
 that session:
 
 ```bash
-bash -c 'read -r -s -p "Sync Socials API key: " SYNC_SOCIALS_API_KEY; printf "\n"; test -n "$SYNC_SOCIALS_API_KEY" || exit 1; export SYNC_SOCIALS_API_KEY; exec grok'
+bash -c 'read -r -s -p "Sync Socials API key: " SYNC_SOCIALS_API_KEY || exit 1; printf "\n"; test -n "$SYNC_SOCIALS_API_KEY" || exit 1; export SYNC_SOCIALS_API_KEY; grok mcp doctor sync-socials && exec grok --permission-mode default'
 ```
 
 The connection uses Streamable HTTP at
@@ -135,11 +135,10 @@ From the repository root, with Grok Build installed:
 grok plugin validate ./plugins/grok-sync-socials
 ```
 
-Structural validation does not establish authenticated Grok compatibility.
-Before claiming that result, verify discovery, the expected workspace, an
-untargeted draft, and its subsequent status through Grok using an authorized
-workspace. Use only disposable data for any deletion test. No publishing or
-generation is needed for the first-draft check.
+On December 18, 2026, we installed version 0.1.3 from GitHub in Grok Build
+2.0.25 on macOS. Grok read the workspace, saved one text draft without a
+destination and read it back. This check did not cover uploads, scheduling
+or publishing.
 
 An official marketplace submission references this directory in the public
 repository at a full commit SHA. Source publication and a marketplace PR are

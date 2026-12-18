@@ -6,13 +6,17 @@ This package uses the Cursor plugin format shared by the Cursor marketplace and
 Grok Bot's plugin interface. Public listing requires Cursor review; this source
 package alone is not a marketplace approval.
 
-## Connect your workspace
+**Using Cursor CLI?** [Install from GitHub and save your first draft](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#cursor-cli).
+The terminal reads the workspace key when you start the client. Use `/mcp`
+inside Cursor to check the plugin connection.
+
+## Connect through the Cursor dashboard
 
 1. Create or sign in to your [Sync Socials workspace](https://app.sync-socials.com).
    Workspace API keys require an active trial or paid plan.
 2. Use your workspace API key from Sync Socials settings. Growth supports one
    active key and Agency allows three. Replacing a key affects all clients using it.
-3. After installing the plugin, open **Plugins → Configure** in Cursor's
+3. If the plugin is installed through your organization, open **Plugins → Configure** in Cursor's
    dashboard and set `SYNC_SOCIALS_API_KEY`. For a team installation, an admin
    may need to configure or approve it. Keep the key out of chat and source control.
 4. Ask the agent to read your Sync Socials workspace and confirm its name.
@@ -77,8 +81,8 @@ The manifest declares the API-key variable used by `mcp.json`; public source
 contains only its placeholder. There are no install scripts, hooks, background
 routines, or bundled executables. Follow the
 [Cursor local plugin instructions](https://cursor.com/docs/plugins) to test a
-copy before marketplace installation. A schema check does not substitute for
-an authenticated Cursor or Grok Bot runtime test.
+copy before marketplace installation. A Cursor CLI test does not confirm
+installation in the desktop editor or Grok Bot.
 
 ## Support and policies
 
