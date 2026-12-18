@@ -13,7 +13,7 @@ disconnected until you choose a destination.
 | [Gemini CLI gallery](https://geminicli.com/extensions/) | Listed as `sync-socials-agent` by DamianoTobasco. Check the [manifest](../gemini-extension.json) for the source version. | [Install the extension](gemini-setup.md) and supply a workspace key through the sensitive setting. |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/latest) | 1.0.1 active and latest | Use a [compatible MCP client](https://sync-socials.com/social-media-mcp-server.html) that supports the required authentication. |
 | [Agent skill](https://www.skills.sh/damianotobasco/sync-socials-agent/sync-socials-agent) | Public repository and skills directory. The directory can cache an older copy. | Follow the [Codex and OpenClaw setup](https://sync-socials.com/social-media-mcp-server.html#setup). Installing instructions alone does not connect a workspace. |
-| [Glama](https://glama.ai/mcp/connectors/io.github.DamianoTobasco/sync-socials-agent) | Public listing. Automated health checks were failing on December 18. | Use the [direct setup](https://sync-socials.com/social-media-mcp-server.html) with your own client. A hosted connection through Glama is unverified. |
+| [Glama](https://glama.ai/mcp/connectors/io.github.DamianoTobasco/sync-socials-agent) | Verified publisher. Glama reported a healthy connection and listed 18 tools on December 18. | Browse the tools, then [connect your workspace](https://sync-socials.com/social-media-mcp-server.html#setup) in a supported client. The directory check can only read tool definitions. |
 
 ## New packages
 
@@ -56,7 +56,9 @@ own connection. Sync Socials is operated by Evolve AI LLC.
 - **Grok chat:** [custom connectors](https://docs.grok.com/grok/connectors) provide
   a per-user MCP connection. Public featured connector placement is separate;
   no self-service catalog submission was verified.
-- **Consumer Gemini:** [custom MCP connected apps](https://support.google.com/gemini/answer/17209137)
+- **Gemini and Google Search:** Sync Socials applied for the Connected Apps
+  preview on December 18. There is no confirmed consumer listing. Google’s
+  [custom MCP connected apps](https://support.google.com/gemini/answer/17209137)
   are distinct from the Gemini CLI extension gallery. Eligibility and client
   authentication require separate verification. [Google Connected Apps](https://developers.google.com/connected-apps/gpc/perform-the-steps) has its own registration and review process.
 - **Perplexity:** [custom remote connectors](https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors)
