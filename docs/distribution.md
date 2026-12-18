@@ -1,7 +1,7 @@
 # Agent distribution
 
-Last checked: October 8, 2026. A working protocol, a public source package, a
-submitted application, and an approved marketplace listing are separate states.
+A working protocol, a public source package, a submitted application, and an
+approved marketplace listing are separate states.
 Each user must connect an authorized workspace. No package includes a credential.
 Platforms decide discovery, ranking, and recommendations.
 
@@ -14,15 +14,15 @@ The upload command is written out in each skill; values returned by the server
 are used only as the upload address and token. The contact address is
 contact@sync-socials.com and the operator is Evolve AI LLC.
 
-Versions in this repository: Claude plugin 0.2.6, Cursor and Grok Build 0.1.2,
-Gemini CLI extension 1.0.2. The sections below this table are an October record
-and are kept for history.
+Versions in this repository include Claude plugin 0.2.6, Cursor and Grok
+Build 0.1.2, and Gemini CLI extension 1.0.2. The tables below record the
+December 9 status unless a row gives a later date.
 
 ## Existing listings
 
 | Surface | Recorded state | Setup |
 |---|---|---|
-| ChatGPT | Version 1.0.3 published October 23, 2026. Its listing text and skill predate template videos; a 1.0.4 package was prepared December 9 and needs a new OpenAI review | [App setup](https://sync-socials.com/chatgpt.html) |
+| ChatGPT | [Version 1.0.4](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) listed as of December 18, 2026. Includes template videos and the posting queue | [App setup](https://sync-socials.com/chatgpt.html) |
 | Claude Chat / Cowork | Plugin 0.2.2 is the live version. 0.2.5 was not published; 0.2.6 (December 9) replaces it. The separate connector listing is still in review | [Plugin setup](https://sync-socials.com/claude.html) |
 | Muse | Resubmitted December 9, 2026 with a company-domain contact; data questionnaire completed, technical details in review, business verification in progress | [Reviewer guide](muse-review.md) |
 | Official MCP Registry | Version 1.0.1 published at 19:35 UTC October 8; independently verified active and latest | [Public metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/1.0.1) |
@@ -61,7 +61,11 @@ authenticated end-to-end session in Cursor, Grok Bot, Grok Build, or Gemini CLI.
 Do not advertise those runtime tests as completed. The first-draft checks in
 each package need no social account, live publication, or AI generation.
 
-## X update: source versions and publication status
+## Release history for X publishing and client packages
+
+The following notes preserve the original release status. See
+[Existing listings](#existing-listings) and [New packages](#new-packages)
+for newer versions and review updates.
 
 The hosted MCP supports X through its existing endpoint and post tools. Clients
 must refresh tool discovery and read `syncsocials_get_workspace` (`xUsage` and

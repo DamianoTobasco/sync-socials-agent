@@ -29,14 +29,16 @@ isolated reviewer connection, tool effects and validation steps.
   registration requirements. Do not infer Muse OAuth compatibility from a
   successful API-key test or another assistant's OAuth integration.
 
-Current limits are 30 API requests per minute, 5,000 counted API requests per
-month, 750 post mutations per month and 25 GiB of uploads per month, shared within
-the workspace. Use `syncsocials_get_workspace` for current limits and usage.
+The review workspace shares 6,500 counted API requests, 1,500 post changes
+and 25 GiB of uploads across keys and assistants per UTC calendar month.
+The ordinary request limit is 30 per minute. Call `syncsocials_get_workspace`
+for current counts in `usage`, allowances in `usage.limits` and the next
+reset time in `usage.resetAt`.
 Connection setup requests are counted separately, at 300 per minute.
 Production/video allowances are separate. Review access preserves ordinary
 workspace quotas and plan entitlements.
 
-X publishing needs an active paid plan, so the unpaid review workspace cannot
+X publishing requires active paid Growth after the trial. Reviewers cannot
 publish to X even though the schema accepts `platform: "x"`.
 `syncsocials_get_workspace` reports this in `xUsage`.
 
@@ -67,8 +69,8 @@ schema.
 | `syncsocials_complete_media_upload` | Write | Upload ID; verifies the received file, converts MOV video to MP4 when needed and returns asset IDs. Safe to repeat. Uses storage/upload allowance. |
 | `syncsocials_create_content_draft` | Write | Title, optional caption/tags; saves an untargeted draft. Never schedules or publishes. |
 | `syncsocials_generate_viral_concepts` | Write | Business/profile and concept options; may save brand information and returns generated concepts. Uses a configured AI provider. |
-| `syncsocials_create_post` | Sensitive write | Content, media, destinations and draft/schedule/publish action; returns the saved post and delivery information. Optional generation requires its configured provider. |
-| `syncsocials_update_post` | Sensitive write | Existing post ID and changed fields; modifies that post, including approved timing/action changes. |
+| `syncsocials_create_post` | Sensitive write | Save a draft, schedule, queue or publish a post with selected content, media and destinations. Returns the saved post and delivery information. Optional generation requires its configured provider. |
+| `syncsocials_update_post` | Sensitive write | Modify selected fields on an existing post by ID. Approved changes can include scheduling the post or adding it to the queue. |
 | `syncsocials_publish_post` | Sensitive write | Existing post ID; requests immediate delivery. Inspect returned state before claiming publication. |
 | `syncsocials_delete_post` | Sensitive write | Existing post ID; deletes a draft or cancels a scheduled post. Does not retract already-published social content. |
 | `syncsocials_produce_viral_video` | Sensitive write | Approved concept, production options and optional selected destinations; assembles existing footage/text/music and saves or schedules the result. Uses production allowance. |

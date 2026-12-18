@@ -54,9 +54,9 @@ connect a Sync Socials workspace or social account automatically.
 | **Auth** | `Authorization: Bearer <SYNC_SOCIALS_API_KEY>` |
 
 Create or use your workspace API key in settings at [app.sync-socials.com](https://app.sync-socials.com).
-An eligible plan with API access is required; a free 7 day trial is available.
-Growth supports one active key. Replacing or revoking it also affects other
-clients using that key. The key grants workspace read/write access, including
+API keys require an eligible trial or paid plan. Growth supports one active
+key and Agency supports three. Replacing or revoking a key affects every
+client using it. A key grants workspace read/write access, including
 publishing, and has no automatic expiry.
 
 ```json
@@ -89,7 +89,42 @@ It needs no social account or AI-generation provider. Open the saved draft,
 edit it for your business, then connect a destination in the app when you are
 ready to schedule or publish.
 
+## Preview a branded Reel before scheduling it
+
+The Blueprint template turns a short script into a vertical video in your
+brand colours without source footage. Rendering and scheduling require a
+trial or paid plan. Try this in an agent that exposes both template tools.
+
+> Use the Blueprint template to show how our bakery prepares a weekend bread
+> box. We bake two loaves, wrap them and pack them for pickup. Show me the
+> script and Instagram caption for approval and wait.
+
+After you approve the script, ask the agent to render the video.
+
+> Render the approved script as a vertical video. Save it with the approved
+> caption as a draft and show me the preview. Leave the schedule empty.
+
+Review the finished video and caption. To schedule the Reel, choose a
+[professional Instagram account linked to a Facebook Page](https://sync-socials.com/instagram-scheduler.html)
+and give the agent the date, time and time zone for that draft.
+
+## API usage
+
+Growth and Agency each include 6,500 counted API requests and 1,500 post changes
+per workspace per UTC calendar month. All API keys and connected assistants
+share those amounts. Scheduling a post in one call uses one change. Editing
+it later uses another. X publishing and video production have separate limits.
+
+For free exploration through a linked assistant, the limits are 5,000 requests
+and 750 post changes per month. Scheduling and publishing require a trial or
+paid plan. Before a batch, call `syncsocials_get_workspace`. Compare
+`usage.requestCount` and `usage.postMutationCount` with the allowances in
+`usage.limits`. The counters reset at `usage.resetAt`.
+
 ## Tools
+
+The hosted server offers 18 tools. The table also covers one optional
+local file import tool for self-hosted servers.
 
 | Tool | What it does |
 |---|---|
@@ -104,10 +139,12 @@ ready to schedule or publish.
 | `syncsocials_get_brand_profile` | Read saved business profiles |
 | `syncsocials_generate_viral_concepts` | Generate content concepts from a brand brief |
 | `syncsocials_produce_viral_video` | Assemble a short video from a concept, existing footage, text and music |
-| `syncsocials_create_post` | Create a draft or scheduled post with platform targets |
+| `syncsocials_get_content_templates` | List video templates or read a template's recipe, field limits and sample |
+| `syncsocials_render_content_template` | Render an approved script as a branded vertical video and save a draft without source footage |
+| `syncsocials_create_post` | Save a targeted draft, publish now, schedule a post or use the next free queue slot |
 | `syncsocials_get_post` | Read a single post |
 | `syncsocials_list_posts` | List drafts, scheduled and published posts |
-| `syncsocials_update_post` | Edit content, targets, timing or media |
+| `syncsocials_update_post` | Edit content, targets, timing or media, or add a draft to the posting queue |
 | `syncsocials_publish_post` | Publish an existing draft now |
 | `syncsocials_delete_post` | Delete a draft or cancel a scheduled post |
 
