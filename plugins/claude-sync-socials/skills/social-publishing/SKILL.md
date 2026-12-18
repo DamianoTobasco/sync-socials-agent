@@ -1,6 +1,6 @@
 ---
 name: social-publishing
-description: Use when the user asks to save a draft, review a queue, work with media, or schedule or publish a post in their connected Sync Socials workspace.
+description: Use to save drafts, review a queue, manage media, or schedule or publish posts in Sync Socials. For optional campaign concepts, an AI model run by OpenAI or Anthropic writes hooks and captions from the brief and brand context.
 ---
 
 # Sync Socials publishing
@@ -25,7 +25,10 @@ or destinations, use syncsocials_create_content_draft. Supply the internal
 title and put the requested caption in body. Keep the body empty for a
 title-only request. If the user wants no hashtags, specify an empty list of
 tags to prevent automatic suggestions. Check the saved post and report its
-title, status, and ID. A draft request never authorizes a schedule or release.
+title, status, and returned draft link if available. If the link does not
+open, suggest checking the same Sync Socials account and workspace before
+trying again. Do not create a second draft. A draft request never authorizes
+a schedule or release.
 
 If the tools are missing, ask the user to connect Sync Socials in Claude's
 Connectors and approve the intended workspace as its owner. Refer them to the
@@ -99,9 +102,11 @@ for this workflow.
 
 For requested campaign concepts, use syncsocials_get_brand_profile to
 identify the right business. If the user requests analysis of a supplied
-brief or website, explain that it can save a brand profile. Use
-syncsocials_generate_viral_concepts for text concepts with the workspace's
-configured AI provider. This uses its allowance. Show the results for review.
+brief or website, explain that it can save a brand profile. Before using
+syncsocials_generate_viral_concepts, explain that the provider chosen by
+the workspace key, OpenAI or Anthropic (Claude), receives the brief and
+brand context and writes the concepts. This uses the provider's allowance.
+Show the results for review.
 
 For an approved existing-footage edit, pass the approved concept unchanged
 to syncsocials_produce_viral_video. Use only library or remix mode to combine

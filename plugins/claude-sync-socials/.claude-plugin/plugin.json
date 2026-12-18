@@ -1,7 +1,7 @@
 {
   "name": "sync-socials",
-  "version": "0.2.7",
-  "description": "Save social drafts, review scheduled posts, make template videos, and publish to connected accounts with your approval.",
+  "version": "0.2.8",
+  "description": "Save a free text draft, review your calendar, make template videos, and publish with approval. OpenAI or Anthropic writes optional campaign concepts using your workspace’s settings.",
   "author": {
     "name": "Sync Socials / Evolve AI LLC",
     "email": "contact@sync-socials.com",

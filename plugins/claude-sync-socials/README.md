@@ -4,10 +4,18 @@ Save a caption, review your publishing calendar, or turn an approved script
 into a short video in your Sync Socials workspace. Start with a free text draft.
 You can save it without a card, a social account, or a trial.
 
+If you request campaign concepts, Sync Socials sends your brief and brand
+context to the AI provider selected by your workspace key. An AI model run by
+OpenAI or Anthropic (Claude) writes the hooks, captions, and concepts you see.
+Saving a caption you already wrote does not use this service.
+
 ## Connect your workspace
 
-Install the plugin and open Connectors in Claude. Connect Sync Socials and
-sign in as the workspace owner. Check the workspace name, account email,
+If the plugin shows Added and Connected, ask Claude which Sync Socials
+workspace it can access. If the name matches, try a draft below.
+
+Otherwise, install the plugin and open Connectors in Claude. Select
+Connect for Sync Socials and sign in as the workspace owner. Check the workspace name, account email,
 permissions, and return destination before allowing access. Installing the
 plugin alone does not connect your workspace.
 
@@ -18,8 +26,11 @@ from Claude. Keep sign-in details out of chat.
 
 ## Try these prompts
 
-1. “Save a text draft in Sync Socials called Weekend hours with the caption
-   ‘We are open Saturday from 9 to 5.’ Leave it unscheduled.”
+1. “Save one text draft in Sync Socials titled ‘Weekend hours’ with the
+   exact caption ‘Our café is open Saturday from 8 to 2.’ No hashtags,
+   media or social accounts. Leave it unscheduled. Show me the saved draft
+   link and status.” If Claude asks, check the draft details and choose
+   Allow once for this save.
 2. “Show my scheduled posts for next week in workspace time. Leave everything
    unchanged.”
 3. “Find my Weekend hours draft and show me its saved caption and status.”
@@ -37,7 +48,6 @@ the 7-day trial or a paid plan. Connected assistants and API keys share the
 workspace's usage limits. Ask Claude to check your remaining allowance before
 preparing a batch.
 
-Campaign concepts use your workspace's configured AI provider for text.
 Content Machine draws template videos from an approved script. Existing
 footage can also be edited with text and music. The Claude connection does
 not use AI models to generate images, footage, speech, or music.
@@ -67,9 +77,10 @@ and privacy choices. Sync Socials returns the requested workspace details,
 posts, media previews, usage, or delivery results to Claude.
 
 Sync Socials stores drafts, media, and schedules. It can fetch media or a
-business website you specify. If you request campaign concepts, it can save a
-brand profile and send the brief to your configured text provider. Approved
-posts go to the social accounts you select.
+business website you specify. For campaign concepts it can save a brand
+profile. The context sent to OpenAI or Anthropic can include the website
+address and text, the requested angle, target platforms, and feedback on
+earlier hooks. Approved posts go to the social accounts you select.
 
 Disconnect Claude in Sync Socials Settings to stop further access. Results
 already shared stay with the recipient. Scheduled posts remain in the queue

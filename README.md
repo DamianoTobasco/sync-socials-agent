@@ -11,7 +11,7 @@ media, template videos, the posting queue and delivery checks.
 | Client | Setup |
 |---|---|
 | [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | [Sign in as the workspace owner](https://sync-socials.com/chatgpt.html#connection) and try the sample caption. |
-| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | [Connect the workspace in Claude](https://sync-socials.com/claude.html#connection) with the custom connector. |
+| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Check for **Connected** in Claude, then [save a free draft](https://sync-socials.com/claude.html#drafts). [Setup help](https://sync-socials.com/claude.html#connection) includes manual connection steps if needed. |
 | [Gemini CLI](https://geminicli.com/extensions/) | [Install the extension](docs/gemini-setup.md). Use a workspace API key in the secure setting. |
 | Codex, OpenClaw and compatible clients | [Configure remote MCP](https://sync-socials.com/social-media-mcp-server.html#setup) and optionally install the skill below. |
 
