@@ -9,7 +9,7 @@ disconnected until you choose a destination.
 | Client | Availability | How to start |
 |---|---|---|
 | [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | 1.0.5 listed publicly with two skills and 18 live tools | [Connect as workspace owner](https://sync-socials.com/chatgpt.html). Try the read-only setup check or save the café draft. |
-| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Plugin 0.2.2 is live. This repository contains the newer 0.2.8 source. The standalone connector is unlisted. | [Connect your workspace](https://sync-socials.com/claude.html#connection) in Claude. Keep an existing connection. Use that same Claude account in Claude Code. Direct server sign-in from Claude Code is unsupported. |
+| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Plugin 0.2.2 is live. This repository contains the newer 0.2.9 source. The standalone connector is unlisted. | [Connect your workspace](https://sync-socials.com/claude.html#connection) in Claude. Keep an existing connection. Use that same Claude account in Claude Code. Direct server sign-in from Claude Code is unsupported. |
 | [Gemini CLI gallery](https://geminicli.com/extensions/) | Listed as `sync-socials-agent` by DamianoTobasco. Check the [manifest](../gemini-extension.json) for the source version. | [Install the extension](gemini-setup.md) and supply a workspace key through the sensitive setting. |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/latest) | 1.0.1 active and latest | Use a [compatible MCP client](https://sync-socials.com/social-media-mcp-server.html) that supports the required authentication. |
 | [Agent skill](https://www.skills.sh/damianotobasco/sync-socials-agent/sync-socials-agent) | Public repository and skills directory. The directory can cache an older copy. | Follow the [Codex and OpenClaw setup](https://sync-socials.com/social-media-mcp-server.html#setup). Installing instructions alone does not connect a workspace. |
@@ -40,7 +40,7 @@ and has separate limits.
 
 The hosted service exposes 18 tools, including template video rendering, the
 posting queue and media uploads. A client can expose fewer tools. Claude
-0.2.8 directs users to upload local files in the dashboard. For other clients,
+0.2.9 directs users to upload local files in the dashboard. For other clients,
 use direct uploads only when the client supports them and the user has
 approved the specific file. Existing library assets work without a new upload.
 

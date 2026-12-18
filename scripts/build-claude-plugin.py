@@ -19,6 +19,16 @@ FILES = {
     "skills/social-publishing/SKILL.md",
 }
 ENDPOINT = "https://app.sync-socials.com/api/mcp"
+# Claude compares these fields to the serving release (0.2.2, 5873a50).
+# It has no displayName. Update this check only after a listing change.
+LISTING_IDENTITY = {
+    "name": "sync-socials",
+    "author": {
+        "name": "Sync Socials / Evolve AI LLC",
+        "email": "contactsyncsocials@gmail.com",
+        "url": "https://sync-socials.com",
+    },
+}
 TOOLS = {
     "syncsocials_get_workspace", "syncsocials_list_connections",
     "syncsocials_list_media", "syncsocials_upload_media_from_url",
@@ -39,8 +49,11 @@ def validate(mcp_source):
     if actual != FILES:
         raise ValueError(f"Unexpected package files: {sorted(actual ^ FILES)}")
     manifest = json.loads((PACKAGE / ".claude-plugin/plugin.json").read_text())
-    if manifest["name"] != "sync-socials" or not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
-        raise ValueError("Keep the released plugin identity and use a semantic version")
+    identity = {key: manifest[key] for key in ("name", "displayName", "author") if key in manifest}
+    if identity != LISTING_IDENTITY:
+        raise ValueError("Check name, displayName and author against the live Claude listing")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
+        raise ValueError("Use a semantic plugin version")
     expected_mcp = {"mcpServers": {"sync-socials": {"type": "http", "url": ENDPOINT}}}
     if json.loads((PACKAGE / ".mcp.json").read_text()) != expected_mcp:
         raise ValueError("The plugin must use the canonical HTTPS endpoint without credentials")
