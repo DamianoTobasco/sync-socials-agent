@@ -1,68 +1,40 @@
 # Sync Socials for Grok Build
 
-Create social drafts, import existing media, schedule approved posts, and check
-publishing results from Grok Build. This package contains one publishing skill
-and a hosted MCP connection. It starts no local server, installs no dependencies,
-and includes no hooks or executable scripts.
-
-[Install from GitHub and save your first draft](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#grok-build-cli).
-The marketplace submission is still under review. After installing the
-plugin, connect the workspace where you want to save your draft.
+Sign in through your browser to save a free text draft. A new Sync Socials
+workspace needs no API key, card, trial or social account for this.
+The plugin contains one publishing skill and a hosted MCP connection. It also
+supports media, post edits, scheduling and publishing to connected destinations.
 
 ## Connect your workspace
 
-1. Sign in to [Sync Socials](https://app.sync-socials.com) and select your workspace.
-   Use a workspace with an active trial or paid plan. In Settings, create or
-   use your own API key. Growth includes one active key and Agency allows
-   three. Revoking a key disconnects all clients using it.
-2. Make that key available to the Grok process as `SYNC_SOCIALS_API_KEY`, using
-   your own environment or secret-management setup. Do not add it to this
-   package, a project `.env` file, source control, chat, or screenshots. The
-   package contains only the variable reference, never a shared credential.
-3. Install and trust the package from its public source:
+1. [Install Sync Socials 0.1.4 from GitHub](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#grok-build-cli).
+2. Enter `/mcps`. Highlight **Plugin: sync-socials**, press **Enter** to
+   expand it, then press **↓** to select **sync-socials [needs sign-in]**.
+   Press lowercase `i` on that row to open the browser. Leave Grok running.
+   Sign in as the Sync Socials owner or create an account with Google or email.
+3. Check the account, workspace and permissions. **Local assistant** means
+   the app's identity is unverified. Choose **Allow access** only for a
+   request you just started on this computer in a client you trust.
+4. Return to Grok and ask which Sync Socials workspace is connected. Check
+   the name before saving anything.
 
-   ```bash
-   grok plugin install 'DamianoTobasco/sync-socials-agent#plugins/grok-sync-socials' --trust
-   ```
-
-4. Check the installation with `grok plugin details sync-socials`. With your
-   key available, run `grok mcp doctor sync-socials`. Look for a successful
-   handshake and 18 tools. The general `grok mcp list` can omit plugin servers.
-   Restart Grok after changing the environment.
-
-For a temporary terminal session on macOS or Linux, this Bash command prompts
-without echoing the key or putting its value in shell history. Exit Grok to end
-that session:
-
-```bash
-bash -c 'read -r -s -p "Sync Socials API key: " SYNC_SOCIALS_API_KEY || exit 1; printf "\n"; test -n "$SYNC_SOCIALS_API_KEY" || exit 1; export SYNC_SOCIALS_API_KEY; grok mcp doctor sync-socials && exec grok --permission-mode default'
-```
-
-The connection uses Streamable HTTP at
-`https://app.sync-socials.com/api/mcp`, with
-`Authorization: Bearer ${SYNC_SOCIALS_API_KEY}`. Grok expands the variable at load
-time. This package uses API-key authentication, without an OAuth client secret
-or a registered Grok OAuth flow. If authentication fails, check that the variable
-is available to the Grok process, the key is current, and the workspace has API
-access. Do not reuse another customer’s or a directory reviewer’s credentials.
-
-Grok can also discover existing Claude MCP configuration. Use one active Sync
-Socials connection for the intended workspace; resolve a conflicting older
-definition in `/mcps` before trying writes. The separately published Claude Chat
-and Cowork plugin has a different connection flow.
+Grok can also load MCP configurations from Claude and Cursor. Use just one
+active Sync Socials connection. If you prefer an existing manual API-key
+integration, keep it separate from this plugin. Never paste login links,
+tokens or keys into chat or project files.
 
 ## Create your first draft
 
-After connecting, ask:
+> Save one text draft in Sync Socials titled “Weekend hours” with the caption
+> “Our café is open Saturday from 8 to 2.” Leave hashtags, media and social
+> accounts empty. Read it back and show the draft link and status.
+> Do not schedule or publish.
 
-> Read my Sync Socials workspace, then create an untargeted draft titled
-> "Getting started" with the caption "Our first post is coming soon."
-> Return the draft ID and confirm it is still a draft.
-
-This needs no social account, media asset, or AI-generation provider. Open the
-draft in Sync Socials to review it. Connect destinations in
-[Connections](https://app.sync-socials.com/app/connections) when you are ready to
-schedule or publish.
+Open the saved link or [Drafts](https://app.sync-socials.com/app/drafts)
+to review it. Add destinations in
+[Connections](https://app.sync-socials.com/app/connections) when ready.
+Scheduling, publishing, campaign concepts and video production require
+an active trial or paid plan.
 
 Supported destinations depend on the accounts and capabilities returned by the
 service. Facebook targets Pages; Instagram requires a professional account
@@ -103,10 +75,9 @@ are reported as pending until a subsequent status read confirms completion.
   `syncsocials_render_content_template`. They need no footage and no AI media
   model; rendering uses the production allowance and needs the trial or a paid
   plan.
-- The key is revocable and bound to one workspace. It grants the API's read/write
-  operations within that workspace, including publishing and deletion when their
-  prerequisites are met; it is not read-only or restricted to individual tools.
-  Never connect a workspace you do not intend the agent to operate.
+- Your approval grants reads and writes in one workspace, including publishing
+  and deletion when eligible. Disconnect in [Settings → Connected agents](https://app.sync-socials.com/app/settings#agents).
+  Scheduled posts remain queued until you cancel them.
 - Normal plan, request, mutation, upload, and rate limits apply. Read current
   allowances with `syncsocials_get_workspace`; stop on quota or access errors.
 
@@ -135,10 +106,9 @@ From the repository root, with Grok Build installed:
 grok plugin validate ./plugins/grok-sync-socials
 ```
 
-On December 18, 2026, we installed version 0.1.3 from GitHub in Grok Build
-2.0.25 on macOS. Grok read the workspace, saved one text draft without a
-destination and read it back. This check did not cover uploads, scheduling
-or publishing.
+To check a signed-in installation, verify the workspace name, save a text
+draft and read back its status. A successful save leaves the draft without
+destinations or a scheduled time.
 
 An official marketplace submission references this directory in the public
 repository at a full commit SHA. Source publication and a marketplace PR are

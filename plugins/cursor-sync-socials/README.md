@@ -1,50 +1,37 @@
 # Sync Socials for Cursor and Grok Bot
 
-Manage your social content from your agent: save drafts, import existing media,
-check the queue, edit posts, and schedule or publish to connected accounts.
-This package uses the Cursor plugin format shared by the Cursor marketplace and
-Grok Bot's plugin interface. Public listing requires Cursor review; this source
-package alone is not a marketplace approval.
+Save a free text draft in Cursor CLI. A new Sync Socials workspace needs
+no API key, card, trial or social account for this. The plugin also supports
+media, post edits, scheduling and publishing to connected destinations.
 
-**Using Cursor CLI?** [Install from GitHub and save your first draft](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#cursor-cli).
-The terminal reads the workspace key when you start the client. Use `/mcp`
-inside Cursor to check the plugin connection.
+## Connect Cursor CLI
 
-## Connect through the Cursor dashboard
+1. [Install Sync Socials 0.1.4 from GitHub](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#cursor-cli).
+2. In `/mcp`, open **Sync-socials (plugin)** and start sign-in. Keep the
+   terminal open. Sign in through your browser as the Sync Socials workspace
+   owner or create an account with Google or email.
+3. Check the account, workspace and permissions. **Local assistant** means
+   the app's identity is unverified. Choose **Allow access** only for a
+   request you just started on this computer in a client you trust.
+4. Return to Cursor and ask which Sync Socials workspace is connected.
+   Check the name before saving anything.
 
-1. Create or sign in to your [Sync Socials workspace](https://app.sync-socials.com).
-   Workspace API keys require an active trial or paid plan.
-2. Use your workspace API key from Sync Socials settings. Growth supports one
-   active key and Agency allows three. Replacing a key affects all clients using it.
-3. If the plugin is installed through your organization, open **Plugins → Configure** in Cursor's
-   dashboard and set `SYNC_SOCIALS_API_KEY`. For a team installation, an admin
-   may need to configure or approve it. Keep the key out of chat and source control.
-4. Ask the agent to read your Sync Socials workspace and confirm its name.
-
-The key grants read/write access across the selected workspace, including its
-publishing tools. It is not limited to drafts and has no automatic expiration.
-Use a separate workspace for testing and revoke the key in Sync Socials to
-disconnect. Each customer uses their own key; no credentials ship in this repo.
-The MCP endpoint is `https://app.sync-socials.com/api/mcp` (Streamable HTTP).
-
-## Grok Bot custom connection
-
-If you have access to [custom connectors](https://docs.grok.com/grok-bot/mcp),
-open Connect apps and add a Remote HTTPS connector. Use the endpoint above
-and configure the Authorization header in the private connection settings
-with the word Bearer, a space and your own workspace key. Never paste the key
-into the conversation. Check the name of the returned workspace before writing.
-The public marketplace application and this manual setup are separate. An
-authenticated Sync Socials test in Grok Bot is still unverified.
+The connection permits reads and writes, including publishing and deletion
+when eligible. Disconnect in [Settings → Connected agents](https://app.sync-socials.com/app/settings#agents).
+If upgrading from an API-key connection, use only one Sync Socials server.
+The plugin uses browser sign-in. Existing manual integrations can keep their
+own keys and may stop working if you revoke one.
 
 ## Try your first draft
 
-> Read my Sync Socials workspace, then save an untargeted draft titled
-> "Getting started" with the caption "Our first post is coming soon."
-> Return its draft ID and status. Do not schedule or publish it.
+> Save one text draft in Sync Socials titled “Weekend hours” with the caption
+> “Our café is open Saturday from 8 to 2.” Leave hashtags, media and social
+> accounts empty. Read it back and show the draft link and status.
+> Do not schedule or publish.
 
-No social account or AI provider is required for this draft workflow. Connect
-social accounts inside Sync Socials when you are ready to publish. Supported
+Open the saved link or [Drafts](https://app.sync-socials.com/app/drafts)
+to review it. Scheduling and publishing require an active trial or paid plan.
+Connect social accounts inside Sync Socials when you are ready. Supported
 destinations include TikTok, Facebook Pages, linked Instagram professional
 accounts, YouTube, LinkedIn personal profiles, Threads, Bluesky, Telegram,
 Discord, and Slack. X is available on active paid Growth, excluding trials and
@@ -64,9 +51,10 @@ Content Machine template videos (Night Cam, Blueprint, Big Number) are animated
 vertical videos that Sync Socials draws from a script you approve, with no
 footage and no AI media model; rendering needs the trial or a paid plan.
 
-When you request campaign concepts, Sync Socials sends your brief and brand
-context to OpenAI or Anthropic, depending on your workspace configuration.
-That provider writes the concepts and uses your workspace's AI allowance.
+Campaign concepts require a trial or paid plan. When requested, Sync Socials
+sends your brief and brand context to OpenAI or Anthropic, depending on your
+workspace configuration. The provider writes the concepts and uses the
+workspace’s AI allowance.
 Video assembly uses existing footage, text and music.
 
 For a local upload you request, the agent sends the file name, type and size,
@@ -74,12 +62,21 @@ then uploads the selected file to Sync Socials over HTTPS using a single-use
 token. If your client cannot keep the token private, use the media library or
 provide a usable HTTPS media URL.
 
+## Grok Bot custom connection
+
+Grok Bot is separate from Grok Build CLI. Browser sign-in in Grok Bot is
+unverified. If you use [custom connectors](https://docs.grok.com/grok-bot/mcp)
+with a trial or paid workspace, add a Remote HTTPS connector for
+`https://app.sync-socials.com/api/mcp`. In private connection settings set
+the Authorization header to Bearer, a space and your own workspace key.
+Keep the key out of chat, screenshots and source control. Check the workspace
+name before saving content.
+
 ## Development and review
 
 The repository's `.cursor-plugin/marketplace.json` points to this package.
-The manifest declares the API-key variable used by `mcp.json`; public source
-contains only its placeholder. There are no install scripts, hooks, background
-routines, or bundled executables. Follow the
+Its `mcp.json` contains only the hosted endpoint. There are no install
+scripts, hooks, background routines or bundled executables. Follow the
 [Cursor local plugin instructions](https://cursor.com/docs/plugins) to test a
 copy before marketplace installation. A Cursor CLI test does not confirm
 installation in the desktop editor or Grok Bot.

@@ -1,7 +1,7 @@
 {
   "name": "sync-socials",
-  "version": "0.1.3",
-  "description": "Create social drafts, manage media, and schedule or publish to connected accounts, including X on paid Growth, through Sync Socials.",
+  "version": "0.1.4",
+  "description": "Sign in to save a free social media draft without an API key. Manage media and schedule or publish on an eligible plan.",
   "author": {
     "name": "Sync Socials / Evolve AI LLC",
     "email": "contact@sync-socials.com",

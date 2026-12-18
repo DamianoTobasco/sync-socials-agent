@@ -1,10 +1,7 @@
 {
   "mcpServers": {
     "sync-socials": {
-      "url": "https://app.sync-socials.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${SYNC_SOCIALS_API_KEY}"
-      }
+      "url": "https://app.sync-socials.com/api/mcp"
     }
   }
 }

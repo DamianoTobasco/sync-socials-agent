@@ -19,8 +19,9 @@ disconnected until you choose a destination.
 
 | Client | Source and status |
 |---|---|
-| Cursor and Grok Bot | [Package 0.1.3](../plugins/cursor-sync-socials/README.md). [Cursor CLI setup and first draft](cli-setup.md#cursor-cli) verified on macOS. Publisher application submitted October 8. No public listing confirmed. Grok Bot also offers [manual remote MCP setup](https://docs.grok.com/grok-bot/mcp). |
-| Grok Build | [Source package 0.1.3](../plugins/grok-sync-socials/README.md). [CLI setup and first draft](cli-setup.md#grok-build-cli) verified on macOS. [Marketplace request 1309](https://github.com/xai-org/plugin-marketplace/pull/1309) awaits maintainer review. |
+| Cursor CLI | [Source package 0.1.4](../plugins/cursor-sync-socials/README.md). [Sign in and save a free draft](cli-setup.md#cursor-cli). Publisher application submitted October 8. No public listing confirmed. |
+| Grok Build CLI | [Source package 0.1.4](../plugins/grok-sync-socials/README.md). [Sign in and save a free draft](cli-setup.md#grok-build-cli). [Marketplace request 1309](https://github.com/xai-org/plugin-marketplace/pull/1309) awaits maintainer review. |
+| Grok Bot | A separate client with [manual remote MCP setup](https://docs.grok.com/grok-bot/mcp). Browser sign-in for the Sync Socials plugin in Grok Bot is unverified. |
 | Muse | The December 9 replacement submission has completed business verification. All three supporting documents were submitted. The application is under review. See the [reviewer guide](muse-review.md). |
 
 ## First useful action
@@ -29,9 +30,10 @@ disconnected until you choose a destination.
 > “We are open Saturday from 9 to 5.” Show the saved draft and its status.
 > Do not select accounts, schedule or publish.
 
-Workspace owners can link ChatGPT or Claude and save a text draft on a free
-Sync Socials account. Client subscriptions are separate. API-key clients
-require a trial or paid workspace. [Workspace limits](../README.md#api-usage)
+Workspace owners can sign in from ChatGPT, Claude, Cursor CLI or Grok Build CLI
+and save a text draft on a free Sync Socials account without a card, key or
+social account. Client subscriptions are separate. Manual API keys,
+scheduling and publishing require an eligible trial or paid workspace. [Workspace limits](../README.md#api-usage)
 are shared across clients. Use the workspace tool for current access and
 remaining usage. Publishing to X requires active paid Growth after the trial
 and has separate limits.

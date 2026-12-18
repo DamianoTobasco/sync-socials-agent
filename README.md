@@ -13,14 +13,14 @@ media, template videos, the posting queue and delivery checks.
 | [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | [Sign in as the workspace owner](https://sync-socials.com/chatgpt.html#connection) and try the sample caption. |
 | [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Check for **Connected** in Claude, then [save a free draft](https://sync-socials.com/claude.html#drafts). [Setup help](https://sync-socials.com/claude.html#connection) includes manual connection steps if needed. |
 | [Gemini CLI](https://geminicli.com/extensions/) | [Install the extension](docs/gemini-setup.md). Use a workspace API key in the secure setting. |
-| Cursor CLI | [Add the Sync Socials marketplace](docs/cli-setup.md#cursor-cli), install in your project and check `/mcp`. |
-| Grok Build CLI | [Install from GitHub](docs/cli-setup.md#grok-build-cli) and check the connection with `grok mcp doctor sync-socials`. |
+| Cursor CLI | [Install from GitHub](docs/cli-setup.md#cursor-cli), open `/mcp` and sign in through your browser. |
+| Grok Build CLI | [Install from GitHub](docs/cli-setup.md#grok-build-cli) and sign in from `/mcps`. |
 | Codex, OpenClaw and compatible clients | [Configure remote MCP](https://sync-socials.com/social-media-mcp-server.html#setup) and optionally install the skill below. |
 
-**For a free first draft**, link ChatGPT or Claude and [ask to save a caption](#create-your-first-draft).
-No card, social destination or AI provider key is needed for that action.
-API-key connections require an eligible trial or paid plan. Client subscriptions
-are separate.
+**Save a free first draft** in ChatGPT, Claude, Cursor CLI or Grok Build CLI.
+Sign in as the Sync Socials workspace owner, approve the connection and
+[ask to save a caption](#create-your-first-draft). You can start without a
+card, trial, API key or social account. Each client has its own usage limits.
 
 The [Cursor and Grok Bot](plugins/cursor-sync-socials/README.md) and
 [Grok Build](plugins/grok-sync-socials/README.md) packages are available from
@@ -28,23 +28,24 @@ source. Muse is in review. See [distribution status](docs/distribution.md) for
 marketplace availability and [reviewer instructions](docs/muse-review.md)
 for the Muse test environment.
 
-## Install
+## Install the standalone skill
+
+If you installed a plugin above, skip to [your first draft](#create-your-first-draft).
+For other clients that support Agent Skills, run this command.
 
 ```bash
 npx skills add DamianoTobasco/sync-socials-agent --skill sync-socials-agent -g
 ```
 
-The skill uses the open Agent Skills format. Your client must also support the
-remote MCP connection below to call Sync Socials tools.
+The standalone skill provides instructions. Connect the server separately
+to make the tools available.
 
 ## Connect the MCP server
 
-The server is remote, so there is nothing to run locally.
-
-Your client needs remote Streamable HTTP and the authentication method below.
-Directory availability and successful sign-in are separate from protocol support;
-not every agent or client version has been tested. Installing the skill does not
-connect a Sync Socials workspace or social account automatically.
+**Manual API-key setup** is for clients that use a workspace key. The Cursor
+CLI and Grok Build plugins already include the server and use browser sign-in.
+Enable only one Sync Socials connection per client to avoid duplicate tools
+or a write to a different workspace.
 
 | | |
 |---|---|
@@ -77,16 +78,17 @@ openclaw mcp set sync-socials '{"url":"https://app.sync-socials.com/api/mcp","tr
 
 ## Create your first draft
 
-After connecting, ask your agent:
+After connecting, ask the agent which Sync Socials workspace is connected.
+Check its name, then try this prompt.
 
-> Read my Sync Socials workspace, then create an untargeted draft titled
-> "Getting started" with the caption "Our first post is coming soon."
-> Show the saved caption and status. Do not schedule or publish.
+> Save one text draft in Sync Socials titled “Weekend hours” with the caption
+> “Our café is open Saturday from 8 to 2.” Leave hashtags, media and social
+> accounts empty. Read it back and show the draft link and status.
+> Do not schedule or publish.
 
-This uses `syncsocials_get_workspace` and `syncsocials_create_content_draft`.
-It needs no social account or AI-generation provider. Open the saved draft,
-edit it for your business, then connect a destination in the app when you are
-ready to schedule or publish.
+Open the link or [Drafts](https://app.sync-socials.com/app/drafts) and edit
+the caption. Connect a destination when you are ready to schedule or publish.
+Those actions require an active trial or paid plan.
 
 ## Preview a branded Reel before scheduling it
 
@@ -185,16 +187,16 @@ after processing. GIFs, multi-post threads, and DMs are unsupported. Never autom
 retry an ambiguous publish result; inspect the saved post and actual destination
 first. See the [agent workflow](skills/sync-socials-agent/SKILL.md#x-publishing).
 
-New and existing customers can connect Facebook Pages and linked Instagram
-professional accounts after Meta approval. Each customer must grant publishing
-access and select the intended accounts in Sync Socials Connections.
+For Facebook Pages and linked Instagram professional accounts, open
+[Connections](https://app.sync-socials.com/app/connections), grant publishing
+access and select the accounts you want to use.
 
 ## Safety
 
 - The skill defaults to creating **drafts**. It only schedules or publishes when you clearly ask.
-- Access is scoped to an API key you generate and can revoke at any time.
+- Check the workspace before approving access. Revoke browser connections under [Settings → Connected agents](https://app.sync-socials.com/app/settings#agents).
 - Social accounts connect through each platform's official OAuth login. Sync Socials never sees your passwords.
-- Never commit your API key. Store it in your agent's MCP config or secret storage.
+- Keep credentials out of chats and repositories. Store manual keys in your client's secret storage and revoke them under [Settings → API](https://app.sync-socials.com/app/settings#api).
 
 Content generation also depends on available tools and providers. Generation
 performed by your agent uses that runtime's capabilities; hosted Sync Socials
@@ -212,7 +214,7 @@ installation or ordinary campaign URL does not automatically earn commission.
 
 ## REST fallback
 
-If MCP is unavailable, the same operations are available over REST at `https://app.sync-socials.com/api/v1` using the same bearer token:
+For manual integrations, use a workspace API key with `https://app.sync-socials.com/api/v1`. Assistant sign-in tokens are limited to MCP.
 
 ```text
 POST   /media/uploads
