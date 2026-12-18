@@ -9,12 +9,12 @@ package alone is not a marketplace approval.
 ## Connect your workspace
 
 1. Create or sign in to your [Sync Socials workspace](https://app.sync-socials.com).
-   API access requires an eligible plan or trial and is subject to its quotas.
+   Workspace API keys require an active trial or paid plan.
 2. Use your workspace API key from Sync Socials settings. Growth supports one
    active key and Agency allows three. Replacing a key affects all clients using it.
 3. After installing the plugin, open **Plugins → Configure** in Cursor's
    dashboard and set `SYNC_SOCIALS_API_KEY`. For a team installation, an admin
-   may need to configure or approve it. Do not paste the key into a Bot chat.
+   may need to configure or approve it. Keep the key out of chat and source control.
 4. Ask the agent to read your Sync Socials workspace and confirm its name.
 
 The key grants read/write access across the selected workspace, including its
@@ -47,9 +47,7 @@ Discord, and Slack. X is available on active paid Growth, excluding trials and
 unpaid review access. Read workspace `xUsage` and `postingCapabilities`, then
 each selected connection's capabilities. Separate workspace/account attempt and
 usage limits apply; see the bundled [X
-workflow](skills/social-publishing/SKILL.md#x-publishing). Source version 0.1.2
-contains this guidance, direct local uploads, and template videos; the earlier publisher
-application remains pending review until Cursor confirms an updated listing.
+workflow](skills/social-publishing/SKILL.md#x-publishing).
 
 Other prompts:
 
@@ -62,13 +60,15 @@ Content Machine template videos (Night Cam, Blueprint, Big Number) are animated
 vertical videos that Sync Socials draws from a script you approve, with no
 footage and no AI media model; rendering needs the trial or a paid plan.
 
-AI concept generation through Sync Socials needs a configured workspace AI
-provider and consumes its allowance. Video assembly uses existing footage,
-text, and music. When the agent can run shell commands where a local image or
-video is, it uploads the file directly: it sends the file's name, type, and
-size, then runs one `curl` command, written out in the bundled skill, that sends
-only that file to Sync Socials over HTTPS with a one-time upload token. Otherwise, upload local files through
-the media library or provide a usable HTTPS media URL.
+When you request campaign concepts, Sync Socials sends your brief and brand
+context to OpenAI or Anthropic, depending on your workspace configuration.
+That provider writes the concepts and uses your workspace's AI allowance.
+Video assembly uses existing footage, text and music.
+
+For a local upload you request, the agent sends the file name, type and size,
+then uploads the selected file to Sync Socials over HTTPS using a single-use
+token. If your client cannot keep the token private, use the media library or
+provide a usable HTTPS media URL.
 
 ## Development and review
 

@@ -19,8 +19,8 @@ disconnected until you choose a destination.
 
 | Client | Source and status |
 |---|---|
-| Cursor and Grok Bot | [Package 0.1.2](../plugins/cursor-sync-socials/README.md). Publisher application submitted October 8. No public listing confirmed. Grok Bot also offers [manual remote MCP setup](https://docs.grok.com/grok-bot/mcp). |
-| Grok Build | [Source install](../plugins/grok-sync-socials/README.md). [Marketplace request 1309](https://github.com/xai-org/plugin-marketplace/pull/1309) pins 0.1.2 at `b33b2f3` and awaits maintainer review. |
+| Cursor and Grok Bot | [Package 0.1.3](../plugins/cursor-sync-socials/README.md). Publisher application submitted October 8. No public listing confirmed. Grok Bot also offers [manual remote MCP setup](https://docs.grok.com/grok-bot/mcp). |
+| Grok Build | [Source package 0.1.3](../plugins/grok-sync-socials/README.md). [Marketplace request 1309](https://github.com/xai-org/plugin-marketplace/pull/1309) awaits maintainer review. |
 | Muse | The December 9 replacement submission has completed business verification. All three supporting documents were submitted. The application is under review. See the [reviewer guide](muse-review.md). |
 
 ## First useful action

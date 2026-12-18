@@ -71,10 +71,9 @@ Bluesky, Telegram, Discord, and Slack are also available. X is available on
 active paid Growth, excluding trials and unpaid review access. Read workspace
 `xUsage` and `postingCapabilities`, then the selected connection's capabilities.
 Separate workspace/account attempt and usage limits apply; see the bundled [X
-workflow](skills/social-publishing/SKILL.md#x-publishing). Source version 0.1.2
-contains this guidance and direct local uploads. The open [marketplace
-request](https://github.com/xai-org/plugin-marketplace/pull/1309) pins
-version 0.1.2 at commit `b33b2f3`.
+workflow](skills/social-publishing/SKILL.md#x-publishing). Follow the existing
+[marketplace request](https://github.com/xai-org/plugin-marketplace/pull/1309)
+for the package version under review.
 
 The skill defaults to drafts. Scheduling, publishing, and deletion follow your
 explicit requests and selected content/accounts. Queued or processing results
@@ -86,12 +85,14 @@ are reported as pending until a subsequent status read confirms completion.
   Grok user's computer is not a path on the hosted Sync Socials server, so the
   skill uploads a local image or video from Grok Build's shell with
   `syncsocials_create_media_upload`, one `curl` PUT, and
-  `syncsocials_complete_media_upload`. Without shell access, upload local
-  attachments through the Sync Socials media library first. Any advertised
+  `syncsocials_complete_media_upload`. If a shell cannot accept the token
+  privately, use the Sync Socials media library instead. Any advertised
   server-local import tool is limited to the server's allowed roots and is not a
   client-device upload mechanism.
-- Hosted text concepts require a configured workspace AI provider and use its
-  allowance. Grok access does not supply those provider credits.
+- If you request campaign concepts, Sync Socials sends your brief and brand
+  context to OpenAI or Anthropic, depending on your workspace configuration.
+  That provider writes the concepts and uses its own allowance. Grok access
+  does not supply those provider credits.
   `syncsocials_produce_viral_video` supports `library` and `remix` assembly using
   existing footage, text overlays, and an existing soundtrack. That tool does
   not generate images, footage, speech, or music through AI models and uses the
