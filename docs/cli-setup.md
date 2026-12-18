@@ -20,8 +20,33 @@ Choose the instructions for your terminal command, then [approve the connection]
 2. Enter `/plugins`, open **Marketplace** and search for `sync-socials`.
    Install **Sync Socials** from **sync-socials** for this project. You should
    see one publishing skill and one MCP server.
-3. Enter `/mcp`, open **Sync-socials (plugin)** and start sign-in.
-   Keep the terminal open while you [connect your workspace](#connect-your-workspace).
+3. In the same project, enter `/mcp` and open **Sync-socials (plugin)**.
+   If the plugin does not appear yet, close and reopen Cursor CLI. Choose
+   **Login** under **Manage Server**. Keep the terminal open while you
+   [connect your workspace](#connect-your-workspace). After sign-in, allow a
+   few seconds for the tool list to load. Look for **enabled** and **18 tools**.
+
+### Upgrading Cursor from 0.1.3
+
+An earlier GitHub install can stay pinned to the API-key version even when
+the marketplace preview shows the new sign-in instructions. A symptom is
+**401 after successful authentication**. Check the installed description in
+`/plugins` and the saved source with `cursor-agent plugin marketplace list --format json`.
+A `gitRef` starting with `3074bf2` is the older build.
+
+If you added this GitHub marketplace yourself, close Cursor CLI and refresh
+only the Sync Socials source from your terminal.
+
+```bash
+cursor-agent plugin marketplace remove sync-socials
+cursor-agent plugin marketplace add https://github.com/DamianoTobasco/sync-socials-agent
+cursor-agent
+```
+
+Open `/plugins` in the same project. Install Sync Socials if it is missing.
+The current description starts with “Sign in to save a free social media
+draft”. Check `/mcp` again. If your team manages the marketplace, ask its
+administrator to refresh the source. Leave existing workspace keys alone.
 
 ## Grok Build CLI
 

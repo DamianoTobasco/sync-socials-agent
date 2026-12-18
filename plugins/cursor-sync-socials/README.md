@@ -7,7 +7,7 @@ media, post edits, scheduling and publishing to connected destinations.
 ## Connect Cursor CLI
 
 1. [Install Sync Socials 0.1.4 from GitHub](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#cursor-cli).
-2. In `/mcp`, open **Sync-socials (plugin)** and start sign-in. Keep the
+2. In `/mcp`, open **Sync-socials (plugin)** and choose **Login**. Keep the
    terminal open. Sign in through your browser as the Sync Socials workspace
    owner or create an account with Google or email.
 3. Check the account, workspace and permissions. **Local assistant** means
@@ -15,6 +15,10 @@ media, post edits, scheduling and publishing to connected destinations.
    request you just started on this computer in a client you trust.
 4. Return to Cursor and ask which Sync Socials workspace is connected.
    Check the name before saving anything.
+
+If you upgraded from 0.1.3 and see a 401 after signing in,
+[refresh the saved marketplace source](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#upgrading-cursor-from-013).
+The account may still point to the old version even after reinstalling.
 
 The connection permits reads and writes, including publishing and deletion
 when eligible. Disconnect in [Settings → Connected agents](https://app.sync-socials.com/app/settings#agents).
