@@ -1,7 +1,7 @@
 {
   "name": "sync-socials",
-  "version": "0.2.6",
-  "description": "Draft, schedule, and publish to connected social accounts, and make template videos, through your Sync Socials workspace.",
+  "version": "0.2.7",
+  "description": "Save social drafts, review scheduled posts, make template videos, and publish to connected accounts with your approval.",
   "author": {
     "name": "Sync Socials / Evolve AI LLC",
     "email": "contact@sync-socials.com",
