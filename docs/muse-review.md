@@ -2,7 +2,7 @@
 
 Sync Socials was resubmitted to Muse on December 9, 2026 with a company-domain
 contact address. That submission replaces the one made on September 28, 2026.
-It is not yet an approved public Muse connector. This guide describes the
+On December 18, business verification was complete, all three supporting documents were submitted and the replacement was in review. This guide describes the
 isolated reviewer connection, tool effects and validation steps.
 
 ## Connection and access

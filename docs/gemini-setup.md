@@ -4,7 +4,7 @@ Use Sync Socials from Gemini CLI to prepare drafts, browse media, and schedule
 or publish to social accounts you have connected in Sync Socials. The extension
 connects to `https://app.sync-socials.com/api/mcp` with Streamable HTTP.
 
-This package is for **Gemini CLI**. It is separate from custom connected apps
+Find **sync-socials-agent** by DamianoTobasco in the [Gemini CLI gallery](https://geminicli.com/extensions/). It is separate from custom connected apps
 and the app catalog in the consumer Gemini web and mobile apps. A repository
 or gallery listing does not establish Google endorsement or automatic access
 for other users.
@@ -15,8 +15,8 @@ for other users.
    and complete its normal Google authentication setup.
 2. Open your workspace settings at [app.sync-socials.com](https://app.sync-socials.com)
    and use your workspace API key, or create one if needed. Your workspace needs
-   agent/API access. Growth supports one active key; replacing it can disconnect
-   other clients using that key.
+   an active trial or paid plan. Growth includes one workspace key and Agency
+   allows three. Replacing a key can disconnect other clients using it.
 3. Install the extension from the public repository:
 
    ```bash
@@ -68,9 +68,11 @@ concept generation requires a configured workspace AI provider and uses its
 allowance. Video assembly uses existing footage. Available tools and capabilities
 are determined by the connected workspace and server.
 
-Extension 1.0.2 uploads images and videos from your computer: Gemini CLI asks
+Version 1.0.3 adds first-draft guidance and checks current workspace usage before batch work.
+
+Since version 1.0.2, the extension can upload images and videos from your computer: Gemini CLI asks
 Sync Socials for a one-time upload URL, then runs one `curl` command that sends
-only that file over HTTPS. Approve the shell command when Gemini CLI asks.
+only that file over HTTPS. Review the file and destination before approving. You can also use the dashboard media library.
 
 Extension 1.0.1 added X guidance. X publishing requires active paid Growth and is
 excluded from trials and unpaid review access. Read the returned `xUsage` and
@@ -130,7 +132,7 @@ For the Gemini CLI extension gallery:
 3. Check the [gallery](https://geminicli.com/extensions/) after its daily crawl.
    The extension appears only if it passes the gallery's validation.
 
-Google documents automatic discovery; no issue or email submission is required.
+The extension was visible in the gallery on December 18, 2026. Google refreshes it automatically.
 Installing directly from GitHub and appearing in the gallery are separate steps.
 
 Official references: [extension format and sensitive settings](https://geminicli.com/docs/extensions/reference/),

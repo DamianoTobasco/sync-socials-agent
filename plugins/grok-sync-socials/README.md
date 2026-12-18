@@ -12,9 +12,9 @@ not connect a workspace or a social account automatically.
 ## Connect your workspace
 
 1. Sign in to [Sync Socials](https://app.sync-socials.com) and select your workspace.
-   An eligible Growth workspace with API access is required. In workspace
-   settings, create or use your own API key. Growth supports one active key;
-   replacing or revoking a key also affects other clients using that key.
+   Use a workspace with an active trial or paid plan. In Settings, create or
+   use your own API key. Growth includes one active key and Agency allows
+   three. Revoking a key disconnects all clients using it.
 2. Make that key available to the Grok process as `SYNC_SOCIALS_API_KEY`, using
    your own environment or secret-management setup. Do not add it to this
    package, a project `.env` file, source control, chat, or screenshots. The
@@ -72,9 +72,9 @@ active paid Growth, excluding trials and unpaid review access. Read workspace
 `xUsage` and `postingCapabilities`, then the selected connection's capabilities.
 Separate workspace/account attempt and usage limits apply; see the bundled [X
 workflow](skills/social-publishing/SKILL.md#x-publishing). Source version 0.1.2
-contains this guidance and direct local uploads; the pending marketplace
-submission must point to the updated source commit before its review covers this
-package.
+contains this guidance and direct local uploads. The open [marketplace
+request](https://github.com/xai-org/plugin-marketplace/pull/1309) pins
+version 0.1.2 at commit `b33b2f3`.
 
 The skill defaults to drafts. Scheduling, publishing, and deletion follow your
 explicit requests and selected content/accounts. Queued or processing results

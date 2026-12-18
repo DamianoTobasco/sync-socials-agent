@@ -1,38 +1,35 @@
 # Sync Socials Agent
 
-**Let your AI agent run your social media.** Sync Socials is a hosted MCP server for compatible AI agents, including Claude Code, OpenClaw and Codex. It provides tools to generate content, import media, create drafts, schedule posts and publish to supported social platforms.
+Draft, schedule and publish social posts from your AI assistant. Sync Socials
+connects to 11 social platforms and provides 18 hosted MCP tools for drafts,
+media, template videos, the posting queue and delivery checks.
 
-[Website](https://sync-socials.com) · [For AI agents](https://sync-socials.com/ai-social-media-agent.html) · [App](https://app.sync-socials.com) · [Partner program](https://sync-socials.com/referral.html)
+[Website](https://sync-socials.com) · [Setup guides](https://sync-socials.com/ai-social-media-agent.html) · [Dashboard](https://app.sync-socials.com) · [Partner program](https://sync-socials.com/referral.html)
 
-For ChatGPT, follow the [published app setup guide](https://sync-socials.com/chatgpt.html).
-For Claude Chat and Cowork, follow the [plugin setup guide](https://sync-socials.com/claude.html)
-or read the [plugin documentation](plugins/claude-sync-socials/README.md).
-These connections use account authorization. The API-key setup below is for
-compatible agent clients.
+## Choose your client
 
-Additional client packages:
+| Client | Setup |
+|---|---|
+| [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | [Sign in as the workspace owner](https://sync-socials.com/chatgpt.html#connection) and try the sample caption. |
+| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | [Connect the workspace in Claude](https://sync-socials.com/claude.html#connection) with the custom connector. |
+| [Gemini CLI](https://geminicli.com/extensions/) | [Install the extension](docs/gemini-setup.md). Use a workspace API key in the secure setting. |
+| Codex, OpenClaw and compatible clients | [Configure remote MCP](https://sync-socials.com/social-media-mcp-server.html#setup) and optionally install the skill below. |
 
-- [Cursor and Grok Bot](plugins/cursor-sync-socials/README.md): publisher
-  application submitted October 8, 2026; review pending.
-- [Grok Build](plugins/grok-sync-socials/README.md): source plugin and setup;
-  [official marketplace submission](https://github.com/xai-org/plugin-marketplace/pull/1309)
-  awaiting review.
-- [Gemini CLI](docs/gemini-setup.md): installable extension with a sensitive
-  API-key setting. This is separate from the consumer Gemini app catalog.
+**For a free first draft**, link ChatGPT or Claude and [ask to save a caption](#create-your-first-draft).
+No card, social destination or AI provider key is needed for that action.
+API-key connections require an eligible trial or paid plan. Client subscriptions
+are separate.
 
-See [distribution status and routes](docs/distribution.md) for verified listing
-states, validation limits, and remaining submission steps.
-
-The Muse connector is **in review**, not yet publicly available. See the
-[Muse reviewer guide](docs/muse-review.md) for authentication, tool effects,
-limits and validation steps.
-
----
+The [Cursor and Grok Bot](plugins/cursor-sync-socials/README.md) and
+[Grok Build](plugins/grok-sync-socials/README.md) packages are available from
+source. Muse is in review. See [distribution status](docs/distribution.md) for
+marketplace availability and [reviewer instructions](docs/muse-review.md)
+for the Muse test environment.
 
 ## Install
 
 ```bash
-npx skills add DamianoTobasco/sync-socials-agent -g
+npx skills add DamianoTobasco/sync-socials-agent --skill sync-socials-agent -g
 ```
 
 The skill uses the open Agent Skills format. Your client must also support the
@@ -70,10 +67,10 @@ publishing, and has no automatic expiry.
 }
 ```
 
-For OpenClaw compatible CLIs:
+For OpenClaw, set `SYNC_SOCIALS_API_KEY` in the client environment through a secret manager. In a POSIX shell, preserve the single quotes so the command stores the variable reference.
 
 ```bash
-openclaw mcp set sync-socials '{"url":"https://app.sync-socials.com/api/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer <SYNC_SOCIALS_API_KEY>"}}'
+openclaw mcp set sync-socials '{"url":"https://app.sync-socials.com/api/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer ${SYNC_SOCIALS_API_KEY}"}}'
 ```
 
 ## Create your first draft
@@ -82,7 +79,7 @@ After connecting, ask your agent:
 
 > Read my Sync Socials workspace, then create an untargeted draft titled
 > "Getting started" with the caption "Our first post is coming soon."
-> Return its draft ID so I can open it in Sync Socials.
+> Show the saved caption and status. Do not schedule or publish.
 
 This uses `syncsocials_get_workspace` and `syncsocials_create_content_draft`.
 It needs no social account or AI-generation provider. Open the saved draft,

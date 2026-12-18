@@ -11,7 +11,7 @@ package alone is not a marketplace approval.
 1. Create or sign in to your [Sync Socials workspace](https://app.sync-socials.com).
    API access requires an eligible plan or trial and is subject to its quotas.
 2. Use your workspace API key from Sync Socials settings. Growth supports one
-   active key; replacing it disconnects other clients using that key.
+   active key and Agency allows three. Replacing a key affects all clients using it.
 3. After installing the plugin, open **Plugins → Configure** in Cursor's
    dashboard and set `SYNC_SOCIALS_API_KEY`. For a team installation, an admin
    may need to configure or approve it. Do not paste the key into a Bot chat.
@@ -22,6 +22,16 @@ publishing tools. It is not limited to drafts and has no automatic expiration.
 Use a separate workspace for testing and revoke the key in Sync Socials to
 disconnect. Each customer uses their own key; no credentials ship in this repo.
 The MCP endpoint is `https://app.sync-socials.com/api/mcp` (Streamable HTTP).
+
+## Grok Bot custom connection
+
+If you have access to [custom connectors](https://docs.grok.com/grok-bot/mcp),
+open Connect apps and add a Remote HTTPS connector. Use the endpoint above
+and configure the Authorization header in the private connection settings
+with the word Bearer, a space and your own workspace key. Never paste the key
+into the conversation. Check the name of the returned workspace before writing.
+The public marketplace application and this manual setup are separate. An
+authenticated Sync Socials test in Grok Bot is still unverified.
 
 ## Try your first draft
 
