@@ -1,140 +1,126 @@
-# Sync Socials for Gemini CLI
+# Save your first Sync Socials draft in Gemini CLI
 
-Use Sync Socials from Gemini CLI to prepare drafts, browse media, and schedule
-or publish to social accounts you have connected in Sync Socials. The extension
-connects to `https://app.sync-socials.com/api/mcp` with Streamable HTTP.
+With extension **1.1.0**, sign in through your browser and save a caption
+for free. You can start without a Sync Socials API key, credit card, trial,
+AI provider key or connected social account.
 
-Find **sync-socials-agent** by DamianoTobasco in the [Gemini CLI gallery](https://geminicli.com/extensions/). It is separate from custom connected apps
-and the app catalog in the consumer Gemini web and mobile apps. A repository
-or gallery listing does not establish Google endorsement or automatic access
-for other users.
+This guide covers the [Gemini CLI extension](https://geminicli.com/extensions/)
+by DamianoTobasco. Google manages Gemini CLI access and usage separately.
+The consumer Gemini app and Google Search have their own review process.
 
-## Install and configure
+## Install or update
 
-1. Install a current [Gemini CLI](https://geminicli.com/docs/get-started/installation/)
-   and complete its normal Google authentication setup.
-2. Open your workspace settings at [app.sync-socials.com](https://app.sync-socials.com)
-   and use your workspace API key, or create one if needed. Your workspace needs
-   an active trial or paid plan. Growth includes one workspace key and Agency
-   allows three. Replacing a key can disconnect other clients using it.
-3. Install the extension from the public repository:
-
-   ```bash
-   gemini extensions install https://github.com/DamianoTobasco/sync-socials-agent
-   ```
-
-4. Review the extension's requested access. At the **Sync Socials API key** prompt,
-   enter your key without a `Bearer` prefix. Do not paste it into an AI chat or
-   put it in the install command.
-5. Restart your Gemini CLI session. Use `/mcp` to inspect the `sync-socials`
-   connection and `/extensions list` to check the extension.
-
-The manifest declares `SYNC_SOCIALS_API_KEY` as a sensitive setting. Gemini CLI
-uses its sensitive-settings storage, documented as the system keychain, and
-substitutes the value into the Authorization header. No credential is included
-in this repository. If secure credential storage fails, resolve that setup
-problem before entering the key; do not save it in the repository as a workaround.
-
-If you skipped configuration or need to replace the key, use the interactive
-configuration command:
+Install [Gemini CLI](https://geminicli.com/docs/get-started/installation/)
+and complete its normal sign-in. Use a local terminal on the computer where
+you will open the browser. Run the install command in your shell.
 
 ```bash
-gemini extensions config sync-socials-agent
+gemini extensions install https://github.com/DamianoTobasco/sync-socials-agent
 ```
 
-Installing the extension does not connect social accounts. Connect those in
-Sync Socials when you are ready to target a platform. Each Gemini CLI user
-supplies a key for their own authorized workspace.
-
-The API key grants read/write access across its workspace and has no automatic
-expiry. Store it securely. Revoking or replacing a shared key affects every
-client using it; update those clients when you rotate the key.
-
-## First check and first draft
-
-Start with a read-only check:
-
-> Use Sync Socials to read my workspace and list my connected social accounts.
-> Report the timezone and available publishing destinations. Do not change anything.
-
-Then ask for a small draft:
-
-> Create an untargeted Sync Socials draft titled "Getting started" with the
-> caption "Our first post is coming soon." Return its draft ID. Do not schedule
-> or publish it.
-
-An untargeted draft needs no social connection or workspace AI provider. Hosted
-concept generation requires a configured workspace AI provider and uses its
-allowance. Video assembly uses existing footage. Available tools and capabilities
-are determined by the connected workspace and server.
-
-Version 1.0.3 adds first-draft guidance and checks current workspace usage before batch work.
-
-Since version 1.0.2, the extension can upload images and videos from your computer: Gemini CLI asks
-Sync Socials for a one-time upload URL, then runs one `curl` command that sends
-only that file over HTTPS. Review the file and destination before approving. You can also use the dashboard media library.
-
-Extension 1.0.1 added X guidance. X publishing requires active paid Growth and is
-excluded from trials and unpaid review access. Read the returned `xUsage` and
-`postingCapabilities` plus the selected account's capabilities before targeting
-X; its separate attempt and usage limits also apply to Gemini CLI. The bundled
-[agent workflow](../skills/sync-socials-agent/SKILL.md#x-publishing) documents
-caption/media limits and ambiguous-result handling. An already installed
-extension needs an update and a new session to load the revised guidance.
-
-For media, use an existing workspace asset, an authorized HTTPS URL, a local
-file uploaded through that `curl` command, or the upload screen in Sync Socials.
-The hosted server cannot read files on your computer; this extension excludes
-its server-local file import tool. The upload command carries a one-time token
-that expires after 30 minutes; Gemini CLI should not repeat it in chat. Images
-can be up to 25 MB and videos up to 250 MB.
-
-## Troubleshooting and removal
-
-- If authentication fails, re-enter your workspace key through `gemini extensions config
-  sync-socials-agent`. Confirm that it belongs to the intended workspace and
-  has not been revoked. Never print the key or credential store.
-- If `sync-socials` is already defined in your Gemini `settings.json`, that
-  configuration takes precedence over the extension. Check for duplicate
-  entries before troubleshooting the extension's credentials.
-- If a social connection is missing or expired, reconnect it in Sync Socials.
-- If a write times out, inspect existing content before repeating the write.
-
-Update or remove the extension with:
+Already installed 1.0.3 or earlier? Use this command instead to switch to
+browser sign-in. If you rely on a shared workspace key, see the
+[key option](#optional-workspace-key) before updating.
 
 ```bash
 gemini extensions update sync-socials-agent
-gemini extensions uninstall sync-socials-agent
 ```
 
-Uninstalling the extension does not revoke its Sync Socials API key or cancel
-scheduled posts. Revoke the key in Sync Socials workspace settings when its
-access should end, accounting for other clients sharing it. Manage scheduled
-posts separately in the app.
+Review the requested permissions and restart Gemini CLI. Check
+`/extensions list` for **sync-socials-agent 1.1.0** or newer. Keep only
+one Sync Socials server active. A manual entry in Gemini's settings can
+override the extension.
 
-## Maintainer validation and gallery publication
+## Sign in to Sync Socials
 
-From the repository root, run:
+1. In Gemini CLI, open `/mcp`. If the server needs authorization, enter
+   `/mcp auth sync-socials` and keep the terminal open.
+2. Only continue if you just started this connection on the same computer.
+   Sign in or create a free workspace as the owner. Check your email,
+   workspace, permissions and local return address. The extension uses
+   `http://localhost:33423/oauth/callback`. The local address alone cannot
+   identify the program listening there. Close any unexpected request.
+3. Choose **Allow access** if everything matches. Return to Gemini CLI and
+   check the connection in `/mcp`. Your social accounts can stay disconnected.
 
-```bash
-gemini extensions validate .
-```
+The [extension manifest](../gemini-extension.json) connects to
+`https://app.sync-socials.com/api/mcp` over Streamable HTTP. Gemini CLI
+handles [OAuth discovery and the browser callback](https://geminicli.com/docs/tools/mcp-server/#oauth-support-for-remote-mcp-servers).
 
-This validates the extension package without running a model prompt. It does
-not establish a successful authenticated connection or end-to-end publishing.
-Test those separately with a dedicated test workspace before claiming them.
+## Verify the workspace and save a draft
 
-For the Gemini CLI extension gallery:
+Start with a read-only check.
 
-1. Publish the extension in this public GitHub repository with
-   `gemini-extension.json` at the repository root.
-2. Add the GitHub topic `gemini-cli-extension` to the repository's About section.
-3. Check the [gallery](https://geminicli.com/extensions/) after its daily crawl.
-   The extension appears only if it passes the gallery's validation.
+> Use Sync Socials to show my workspace name, timezone and connected social
+> accounts. Do not make any changes.
 
-The extension was visible in the gallery on December 18, 2026. Google refreshes it automatically.
-Installing directly from GitHub and appearing in the gallery are separate steps.
+If the workspace is correct, try this prompt.
 
-Official references: [extension format and sensitive settings](https://geminicli.com/docs/extensions/reference/),
-[Streamable HTTP configuration](https://geminicli.com/docs/tools/mcp-server/),
-[gallery publication](https://geminicli.com/docs/extensions/releasing/).
+> Save one text draft in Sync Socials titled “Weekend hours” with the caption
+> “Our café is open Saturday from 8 to 2.” Leave hashtags, media and social
+> accounts empty. Read it back and show me the draft link and status.
+> Do not schedule or publish it.
+
+Review any tool requests. Look for **draft**, zero destinations and no
+scheduled time. Open the returned link using the same Sync Socials account
+or find the caption in [Drafts](https://app.sync-socials.com/app/drafts).
+If a save times out, check Drafts before retrying.
+
+When you are ready, open the draft and [connect a destination](https://app.sync-socials.com/app/connections).
+Scheduling, publishing and video production require an eligible trial or paid
+plan. Publishing to X requires active paid Growth after the trial and has
+[separate limits](../skills/sync-socials-agent/SKILL.md#x-publishing).
+
+Optional campaign concepts send your brief and relevant brand context to
+OpenAI or Anthropic through the provider configured for your workspace.
+That uses your provider allowance. Saving supplied text skips this service.
+For media, choose an existing asset or upload to the Sync Socials library.
+Only approve direct uploads for the intended file and destination.
+
+## Connection help
+
+- **Asked for a workspace API key?** Check the installed version, restart
+  after updating and check for a duplicate server in Gemini settings.
+- **Browser stuck?** Keep Gemini CLI running on the same computer as the
+  browser. Finish or cancel another sign-in using port 33423. A custom
+  `OAUTH_CALLBACK_PORT` can override the extension's port. Start a local
+  session without that override and retry `/mcp auth sync-socials`. A remote
+  terminal or cloud workstation may route the callback to a different machine.
+- **Wrong workspace?** Stop before saving. In [Settings → Connected agents](https://app.sync-socials.com/app/settings#agents),
+  disconnect the matching local assistant and sign in again with the intended
+  owner. Never send another person your authorization URL, codes or tokens.
+- **Removing access?** Disconnect the grant in Sync Socials. To remove the
+  local extension, run `gemini extensions uninstall sync-socials-agent`.
+  Disconnecting leaves existing scheduled posts in place.
+
+## Optional workspace key
+
+If you already use an API key, your existing Sync Socials key remains valid
+under its current plan and permissions. The main extension uses browser
+sign-in from 1.1.0. It does not need or revoke your old key.
+
+A separate [key-based extension](../plugins/gemini-api-key/gemini-extension.json)
+is available for clients that require this setup. Keys need an eligible trial
+or paid plan. Growth includes one active key and Agency includes three. Each
+key grants workspace-wide read and write access, including publishing, and
+has no automatic expiry. Replacing or revoking a shared key affects other clients.
+
+1. If installed, disable the main extension with
+   `gemini extensions disable sync-socials-agent`. Avoid duplicate connections.
+2. In a fresh directory, download the repository, review the key extension
+   and install just that folder.
+
+   ```bash
+   git clone --depth 1 https://github.com/DamianoTobasco/sync-socials-agent.git
+   gemini extensions install ./sync-socials-agent/plugins/gemini-api-key
+   ```
+
+3. At the **Sync Socials API key** prompt, enter the key without the Bearer
+   prefix. To configure it later, use `gemini extensions config sync-socials-key`.
+   Gemini CLI uses its [sensitive setting](https://geminicli.com/docs/extensions/reference/)
+   for this value. If secure storage fails, resolve that first. Keep keys
+   out of chat, source files and shell commands.
+4. Restart Gemini CLI. Check for **sync-socials-key** in `/mcp` and verify the
+   workspace before saving. To switch back, disable this extension with
+   `gemini extensions disable sync-socials-key`, enable the main extension with
+   `gemini extensions enable sync-socials-agent` and restart.

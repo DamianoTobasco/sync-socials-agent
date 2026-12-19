@@ -1,21 +1,19 @@
 {
   "name": "sync-socials-agent",
-  "version": "1.0.3",
-  "description": "Save a caption draft, make template videos, manage your posting queue and schedule approved social posts from Gemini CLI with Sync Socials.",
+  "version": "1.1.0",
+  "description": "Sign in and save a free text draft in Sync Socials. Review your calendar, create template videos and schedule approved posts across 11 platforms.",
   "contextFileName": "GEMINI.md",
-  "settings": [
-    {
-      "name": "Sync Socials API key",
-      "description": "Enter your Sync Socials workspace API key without the Bearer prefix. It grants workspace read/write access and has no automatic expiry. Replacing or revoking a shared key can disconnect other clients.",
-      "envVar": "SYNC_SOCIALS_API_KEY",
-      "sensitive": true
-    }
-  ],
   "mcpServers": {
     "sync-socials": {
-      "httpUrl": "https://app.sync-socials.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${SYNC_SOCIALS_API_KEY}"
+      "type": "http",
+      "url": "https://app.sync-socials.com/api/mcp",
+      "oauth": {
+        "enabled": true,
+        "redirectUri": "http://localhost:33423/oauth/callback",
+        "scopes": [
+          "openid",
+          "email"
+        ]
       },
       "excludeTools": [
         "syncsocials_upload_media_from_local_file"

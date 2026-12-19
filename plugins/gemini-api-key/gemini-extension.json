@@ -1,0 +1,26 @@
+{
+  "name": "sync-socials-key",
+  "version": "1.0.0",
+  "description": "Optional workspace API key connection for Gemini CLI. Use this only when you prefer a key to browser sign-in.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Sync Socials API key",
+      "description": "Enter your Sync Socials workspace API key without the Bearer prefix. It grants workspace read/write access and has no automatic expiry. Replacing or revoking a shared key can disconnect other clients.",
+      "envVar": "SYNC_SOCIALS_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "sync-socials-key": {
+      "type": "http",
+      "url": "https://app.sync-socials.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SYNC_SOCIALS_API_KEY}"
+      },
+      "excludeTools": [
+        "syncsocials_upload_media_from_local_file"
+      ]
+    }
+  }
+}

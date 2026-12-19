@@ -12,12 +12,12 @@ media, template videos, the posting queue and delivery checks.
 |---|---|
 | [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | [Sign in as the workspace owner](https://sync-socials.com/chatgpt.html#connection) and try the sample caption. |
 | [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Check for **Connected** in Claude, then [save a free draft](https://sync-socials.com/claude.html#drafts). [Setup help](https://sync-socials.com/claude.html#connection) includes manual connection steps if needed. |
-| [Gemini CLI](https://geminicli.com/extensions/) | [Install the extension](docs/gemini-setup.md). Use a workspace API key in the secure setting. |
+| [Gemini CLI](https://geminicli.com/extensions/) | [Install the extension](docs/gemini-setup.md) and sign in through your browser. Use `/mcp auth sync-socials` if needed. |
 | Cursor CLI | [Install from GitHub](docs/cli-setup.md#cursor-cli), open `/mcp` and sign in through your browser. |
 | Grok Build CLI | [Install from GitHub](docs/cli-setup.md#grok-build-cli) and sign in from `/mcps`. |
 | Codex, OpenClaw and compatible clients | [Configure remote MCP](https://sync-socials.com/social-media-mcp-server.html#setup) and optionally install the skill below. |
 
-**Save a free first draft** in ChatGPT, Claude, Cursor CLI or Grok Build CLI.
+**Save a free first draft** in ChatGPT, Claude, Gemini CLI, Cursor CLI or Grok Build CLI.
 Sign in as the Sync Socials workspace owner, approve the connection and
 [ask to save a caption](#create-your-first-draft). You can start without a
 card, trial, API key or social account. Each client has its own usage limits.
@@ -42,8 +42,9 @@ to make the tools available.
 
 ## Connect the MCP server
 
-**Manual API-key setup** is for clients that use a workspace key. The Cursor
-CLI and Grok Build plugins already include the server and use browser sign-in.
+**Manual API-key setup** is for clients that use a workspace key. Gemini CLI,
+Cursor CLI and Grok Build include the server and use browser sign-in.
+[Gemini key setup](docs/gemini-setup.md#optional-workspace-key) is available separately.
 Enable only one Sync Socials connection per client to avoid duplicate tools
 or a write to a different workspace.
 

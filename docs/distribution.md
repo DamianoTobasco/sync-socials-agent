@@ -1,6 +1,6 @@
 # Where to use Sync Socials
 
-Checked December 18, 2026. Pick the route that matches your client. Connect
+Checked December 19, 2026. Pick the route that matches your client. Connect
 your workspace first. For a caption draft, you can leave social accounts
 disconnected until you choose a destination.
 
@@ -9,11 +9,11 @@ disconnected until you choose a destination.
 | Client | Availability | How to start |
 |---|---|---|
 | [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f) | 1.0.5 listed publicly with two skills and 18 live tools | [Connect as workspace owner](https://sync-socials.com/chatgpt.html). Try the read-only setup check or save the café draft. |
-| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Plugin 0.2.2 is live. This repository contains the newer 0.2.9 source. The standalone connector is unlisted. | [Connect your workspace](https://sync-socials.com/claude.html#connection) in Claude. Keep an existing connection. Use that same Claude account in Claude Code. Direct server sign-in from Claude Code is unsupported. |
-| [Gemini CLI gallery](https://geminicli.com/extensions/) | Listed as `sync-socials-agent` by DamianoTobasco. Check the [manifest](../gemini-extension.json) for the source version. | [Install the extension](gemini-setup.md) and supply a workspace key through the sensitive setting. |
+| [Claude apps, Cowork and Claude Code](https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory) | Plugin 0.2.9 is live. The separate connector listing is in review. | [Connect your workspace](https://sync-socials.com/claude.html#connection) in Claude. Keep an existing connection. Use that same Claude account in Claude Code. Direct server sign-in from Claude Code is unsupported. |
+| [Gemini CLI gallery](https://geminicli.com/extensions/) | Listed as `sync-socials-agent` by DamianoTobasco. The [source extension](../gemini-extension.json) supports browser sign-in from 1.1.0. | [Install or update](gemini-setup.md) and sign in as the workspace owner. The [API-key option](gemini-setup.md#optional-workspace-key) is separate. |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DamianoTobasco%2Fsync-socials-agent/versions/latest) | 1.0.1 active and latest | Use a [compatible MCP client](https://sync-socials.com/social-media-mcp-server.html) that supports the required authentication. |
-| [Agent skill](https://www.skills.sh/damianotobasco/sync-socials-agent/sync-socials-agent) | Public repository and skills directory. The directory can cache an older copy. | Follow the [Codex and OpenClaw setup](https://sync-socials.com/social-media-mcp-server.html#setup). Installing instructions alone does not connect a workspace. |
-| [Glama](https://glama.ai/mcp/connectors/io.github.DamianoTobasco/sync-socials-agent) | Verified publisher. Glama reported a healthy connection and listed 18 tools on December 18. | Browse the tools, then [connect your workspace](https://sync-socials.com/social-media-mcp-server.html#setup) in a supported client. The directory check can only read tool definitions. |
+| [Agent skill](https://www.skills.sh/damianotobasco/sync-socials-agent/sync-socials-agent) | Public repository and skills directory. The [April Socket warning](https://www.skills.sh/damianotobasco/sync-socials-agent/sync-socials-agent/security/socket) references an older file. [A fresh review was requested](https://github.com/vercel-labs/skills/issues/3187). | Follow the [Codex and OpenClaw setup](https://sync-socials.com/social-media-mcp-server.html#setup). Installing instructions alone does not connect a workspace. |
+| [Glama](https://glama.ai/mcp/connectors/io.github.DamianoTobasco/sync-socials-agent) | Verified publisher. Glama reported a healthy connection and listed 18 tools on December 19. | Browse the tools, then [connect your workspace](https://sync-socials.com/social-media-mcp-server.html#setup) in a supported client. The directory check can only read tool definitions. |
 
 ## New packages
 
@@ -30,7 +30,7 @@ disconnected until you choose a destination.
 > “We are open Saturday from 9 to 5.” Show the saved draft and its status.
 > Do not select accounts, schedule or publish.
 
-Workspace owners can sign in from ChatGPT, Claude, Cursor CLI or Grok Build CLI
+Workspace owners can sign in from ChatGPT, Claude, Gemini CLI, Cursor CLI or Grok Build CLI
 and save a text draft on a free Sync Socials account without a card, key or
 social account. Client subscriptions are separate. Manual API keys,
 scheduling and publishing require an eligible trial or paid workspace. [Workspace limits](../README.md#api-usage)

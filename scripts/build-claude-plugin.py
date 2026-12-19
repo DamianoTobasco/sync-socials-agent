@@ -19,7 +19,7 @@ FILES = {
     "skills/social-publishing/SKILL.md",
 }
 ENDPOINT = "https://app.sync-socials.com/api/mcp"
-# Claude compares these fields to the serving release (0.2.2, 5873a50).
+# Claude compares these fields to the serving release (0.2.9, 79b359b).
 # It has no displayName. Update this check only after a listing change.
 LISTING_IDENTITY = {
     "name": "sync-socials",
